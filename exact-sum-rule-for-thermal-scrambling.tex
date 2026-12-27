@@ -1,0 +1,1090 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact sum rule for thermal scrambling},pdfauthor={Yitzchak Shmalo}}
+\pagestyle{plain}
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries \@title\end{center}}\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cb}{\overline C}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\title{An exact sum rule for thermal scrambling in few-body quantum systems}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{26 December 2026}
+
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\relax\fi
+\begin{document}
+\begin{abstract}
+For a finite quantum system at inverse temperature $\beta$ we prove that the thermally regularized squared commutator of commuting probes, integrated in time against $\cosh(2\pi t/\beta)/\sinh^2(2\pi t/\beta)$, equals a quantity computed from the Gibbs state and the probes at time zero. For $n$ spins with terms on at most $k$ sites and spectral half-width at most $nJ$ this quantity, averaged over one probe per site, is at most $2\beta^2k^2J/(\pi n)$. So, for one Hermitian contraction on each site and $k^2\beta J$ bounded, the pair-averaged commutator cannot be of order one before the time $(\beta/2\pi)(\log n-O(1))$, with no disorder average, no factorization assumption and no bound on the sum of the interaction strengths. The same holds when every pair of probes chooses its own time. Growth of the form $(a/n)e^{2\pi t/\beta}$ with fixed $a$ lasts only a bounded number of thermal times. At infinite temperature, for two-body spin interactions whose coupling matrix has operator norm $g$, the mean operator size grows at most like $e^{4\sqrt2\,g|t|}$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Sekino and Susskind \cite{SS} conjectured that a few-body system with $n$ degrees of freedom needs a time of order at least $\log n$ to scramble information, and that black holes and large matrix models attain it. One standard measure of the spreading of an operator $A(t)=e^{\ii tH}Ae^{-\ii tH}$ is its commutator with a second operator $B$ far from $A$. Maldacena, Shenker and Stanford \cite{MSS} showed that in a thermal state the exponential growth rate of a suitably regularized four-point function is at most $2\pi/\beta$, under an assumption that correlation functions factorize after a short time. Ma, Li and Deng \cite{MLD} replaced the factorization assumption by a number computed at time zero, the static defect, and proved that it is small for the Sachdev--Ye--Kitaev (SYK) model and for random $k$-local spin systems.
+
+\leavevmode\phantomsection\label{def:C}A given Hamiltonian offers no ensemble to average over. To obtain a lower bound on the scrambling time for every few-body system one has to control the static defect by the form of $H$ alone. The object that makes this possible is an identity. Put $\lambda=2\pi/\beta$, $\rho=e^{-\beta H}/\Tr e^{-\beta H}$, and
+\[
+ C(A,B,t)=\norm{\rho^{1/4}[A(t),B]\rho^{1/4}}_2^2 ,
+\]
+where $\norm{\cdot}_2$ is the Hilbert--Schmidt norm. \leavevmode\phantomsection\label{def:n0}Let $B_1,\dots,B_n$ be commuting Hermitian operators, let $\Cb(t)=n^{-2}\sum_{i,j}C(B_i,B_j,t)$, and let $Q=n^{-1}\sum_iB_i\rho^{1/2}B_i$. Then
+\begin{equation}\label{eq:intro}
+ \int_{\R}\frac{\cosh\lambda t}{\sinh^2\lambda t}\,\Cb(t)\,\diff t
+ =\frac{\beta^2}{2\pi}\Bigl[d-\sum_{r,s}|Q_{rs}|^2\,\omega_{rs}\tanh\frac{\beta\omega_{rs}}4\Bigr],
+\end{equation}
+where
+\begin{equation*}
+ d=\frac1{n^2}\sum_{i,j}\Tr\bigl(\rho^{1/2}[B_j,[H,B_i]]\rho^{1/2}B_iB_j\bigr).
+\end{equation*}
+\leavevmode\phantomsection\label{def:omega}Here $\omega_{rs}=E_r-E_s$ are differences of energy levels and $Q_{rs}$ are the matrix entries of $Q$ in an energy basis. The left side involves the whole time evolution. The right side does not involve time at all. The subtracted sum is nonnegative, so the left side is at most $\beta^2d/2\pi$. If every term of $H$ acts on at most $k$ sites, a bound on $d$ follows from Bernstein's inequality for trigonometric sums applied on a doubled Hilbert space (Lemma~\ref{lem:double}):
+\begin{equation}\label{eq:intro2}
+ d\le \frac{4k^2J}{n}\qquad\text{when }\inf_{a\in\R}\norm{H-a}\le nJ .
+\end{equation}
+
+We prove the identity \eqref{eq:intro}, the bound \eqref{eq:intro2}, and from the two the lower bound $(\beta/2\pi)(\log n-O(1))$ for the time at which the commutators can be of order one. The interactions may be long ranged, dense and fine tuned, and the sum of the norms of the individual terms may be much larger than $n$. For interactions whose matrix of term strengths has bounded operator norm, which includes bounded total strength at each site, Lieb--Robinson bounds \cite{LR,ChenLucas} also give a logarithmic time (Lashkari, Stanford, Hastings, Osborne and Hayden \cite{LSHOH} proved such a bound for product initial states, and Bentsen, Gu and Lucas \cite{BGL} derive it for generic systems at infinite temperature from a finite decay time of local correlations), with a coefficient fixed by the interaction strength; the coefficient $\beta/2\pi$ is weaker than that at high temperature and stronger at low temperature.
+
+The reason can be said in words. Apart from a nonnegative term, the averaged squared commutator is the value on the edge of a strip of width $\beta/2$ of a harmonic function that is nowhere negative. The slope of that function at one point of the edge depends only on the thermal state and the probes, and locality makes the slope of order $1/n$. A nonnegative harmonic function with such a small slope at one point is small in the middle of the strip, and it can grow along the strip no faster than $e^{2\pi|t|/\beta}$. Order one is therefore out of reach before $e^{2\pi t/\beta}$ is comparable with $n$.
+
+The closest earlier work is \cite{MLD}. Their function on a complex strip, their average over source and target probes, and their use of the Harnack inequality are the frame of the arguments here. For commuting probes their Appendix~E.1 also contains the identity $\int_{\R}K(\lambda t)\,g(t)\,\diff t=\beta^2d/4\pi$ for the edge function $g$ of \eqref{eq:g}: it represents the inward derivative of a harmonic function at the edge of the strip by its boundary values and evaluates that derivative, and from this they obtain the inequality \eqref{eq:defect} below. The formula $g=(\Cb+\norm{Q(t)-Q}_2^2)/2$ is not in \cite{MLD}. It splits their integral into that of the squared commutator and a second one in which the time no longer appears, and this gives \eqref{eq:intro}. Also new are the identity for probes that need not commute and for a single pair of probes (Theorem~\ref{thm:pair}), and a bound on the static side for each few-body Hamiltonian, without an average over couplings, with its consequences. Vikram, Shou and Galitski \cite{VSG} prove a speed limit for a different notion, sustained information scrambling, through the spectral form factor. Fluctuation--dissipation relations for other out-of-time-order correlators were obtained by Tsuji, Shitara and Ueda \cite{TSU}, and the relation between the Kubo--Martin--Schwinger condition and the bound of \cite{MSS} was analysed by Pappalardi, Foini and Kurchan \cite{PFK}.
+
+Section~\ref{sec:sumrule} proves the identities. Section~\ref{sec:double} bounds their right side by the number of sites. Section~\ref{sec:growth} turns this into a bound on the commutator at each time, and Section~\ref{sec:separate} lets every pair of sites choose its own probes and times. Section~\ref{sec:size} bounds the growth of operator size at infinite temperature, Section~\ref{sec:examples} treats fermions and matrix models, Section~\ref{sec:numerics} shows the statements at small size, Section~\ref{sec:experiment} proposes a test on a quantum processor, and Section~\ref{sec:limits} says what is left open. Figure~\ref{fig:map} shows how the statements depend on one another.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 6mm,
+ box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=36mm,font=\small},
+ arr/.style={-Latex}]
+\node[box] (strip) {harmonic function on a strip\\ Section~\ref{sec:sumrule}};
+\node[box,right=of strip] (double) {doubled Hilbert space and Bernstein\\ Section~\ref{sec:double}};
+\node[box,below=of strip] (sum) {sum rule\\ Theorems~\ref{thm:sum}, \ref{thm:pair}};
+\node[box,below=of double] (d) {$d\le 4k^2J/n$\\ Lemma~\ref{lem:double}};
+\node[box,below=of sum] (env) {growth in time\\ Theorem~\ref{thm:env}};
+\node[box,below=of d] (sep) {separate probes and times\\ Theorems~\ref{thm:sep}, \ref{thm:ord}};
+\node[box,anchor=north] (ex) at ($(env.center|-sep.south)!0.5!(sep.south)+(0,-7mm)$) {SYK, random ensembles, matrix models\\ Section~\ref{sec:examples}};
+\draw[arr] (strip)--(sum); \draw[arr] (double)--(d);
+\draw[arr] (sum)--(env); \draw[arr] (d)--(env);
+\draw[arr] (sum)--(sep); \draw[arr] (d)--(sep);
+\draw[arr] (env)--(ex); \draw[arr] (sep)--(ex);
+\end{tikzpicture}
+\caption{How the statements depend on one another. Theorem~\ref{thm:size} stands on its own.}\label{fig:map}
+\end{figure}
+
+\section{Setting}\label{sec:setting}
+\leavevmode\phantomsection\label{def:setting}All Hilbert spaces are finite dimensional until Section~\ref{sec:matrix}. $H$ is Hermitian, $\beta>0$, $\lambda=2\pi/\beta$, and
+\[
+ \rho=\frac{e^{-\beta H}}{\Tr e^{-\beta H}},\qquad R=\rho^{1/2},\qquad y=\rho^{1/4},\qquad K(u)=\frac{\cosh u}{\sinh^2u}.
+\]
+\leavevmode\phantomsection\label{def:probes}Units are $\hbar=k_B=1$. Unmarked norms are operator norms. We take a finite family of Hermitian operators $B_a$ with probabilities $p_a$ and write $\E_a$, $\E_{a,b}$ for the averages over one or two independent draws. Set
+\begin{gather*}
+ \Cb(t)=\E_{a,b}\,C(B_a,B_b,t),\qquad Q=\E_a\,B_aRB_a,\qquad Q(t)=e^{\ii tH}Qe^{-\ii tH},\\
+ d(A,B)=-2\operatorname{Re}\Tr\bigl(R[H,A]\,B\,R\,AB\bigr),\qquad d=\E_{a,b}\,d(B_a,B_b).
+\end{gather*}
+\leavevmode\phantomsection\label{def:Z}When $A$ and $B$ commute, write $Z=\Tr(R[H,A]BRAB)$. The adjoint of $[H,A]$ is $-[H,A]$, so $\Tr(RB[H,A]RAB)=-\overline{Z}$, and therefore $\Tr(R[B,[H,A]]RAB)=-\overline Z-Z$. Hence
+\begin{equation}\label{eq:dcomm}
+ d(A,B)=\Tr\bigl(R[B,[H,A]]RAB\bigr),
+\end{equation}
+and the Jacobi identity gives $[B,[H,A]]=[A,[H,B]]$, so that $d(A,B)=d(B,A)$.
+
+\section{The sum rule}\label{sec:sumrule}
+The identities of this section hold for every Hamiltonian; locality enters only later.
+\begin{theorem}[sum rule]\label{thm:sum}
+Let $H$ act on a finite-dimensional space. For every finite family of Hermitian operators,
+\begin{equation}\label{eq:sum}
+ \int_{\R}K(\lambda t)\Bigl(\Cb(t)-\Cb(0)+\norm{Q(t)-Q}_2^2\Bigr)\diff t=\frac{\beta^2}{2\pi}\,d .
+\end{equation}
+If the $B_a$ commute, then
+\begin{equation}\label{eq:static}
+ \int_{\R}K(\lambda t)\,\Cb(t)\,\diff t=\frac{\beta^2}{2\pi}\Bigl[d-\sum_{r,s}|Q_{rs}|^2\,\omega_{rs}\tanh\frac{\beta\omega_{rs}}4\Bigr]\le\frac{\beta^2}{2\pi}d .
+\end{equation}
+\end{theorem}
+
+The integrand is bounded near $t=0$: the bracket is smooth, it vanishes at $t=0$ by construction, and it is even in $t$ because the weight of a pair of probes does not depend on their order.
+
+\leavevmode\phantomsection\label{def:F}The proof uses the function (Figure~\ref{fig:strip})
+\[
+ F(z)=\E_{a,b}\Tr\bigl(yB_a(z)\,y\,B_b\,y\,B_a(z)\,y\,B_b\bigr),\qquad B_a(z)=e^{\ii zH}B_ae^{-\ii zH},
+\]
+on the strip $|\operatorname{Im}z|\le\beta/4$, the function of \cite{MSS} in the averaged form of \cite{MLD}. Since $H$ has finitely many levels, $F$ is a finite sum $\sum_\omega f_\omega e^{\ii\omega z}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.0]
+\fill[black!6] (-5,-1.2) rectangle (5,1.2);
+\draw[very thick] (-5,1.2)--(5,1.2); \draw[very thick] (-5,-1.2)--(5,-1.2);
+\draw[->] (-5.4,0)--(5.5,0) node[right] {$t=\operatorname{Re}z$};
+\draw[->] (0,-1.8)--(0,1.9) node[above] {$v=\operatorname{Im}z$};
+\node[above] at (-3,1.2) {$v=\beta/4$: \ $M-\operatorname{Re}F=g(t)\ge 0$};
+\node[below] at (-3,-1.2) {$v=-\beta/4$: \ the same values $g(t)$};
+\fill (0,0) circle (2pt) node[above right] {$\Delta$};
+\fill (0,1.2) circle (2pt) node[below right] {$g(0)$};
+\draw[->,very thick] (1.6,1.2)--(1.6,0.45) node[right] {inward derivative};
+\end{tikzpicture}
+\caption{The strip. The function $g$ has the same values on both edges. The sum rule computes its inward derivative at the point $\ii\beta/4$; Section~\ref{sec:growth} uses its value $\Delta$ at the centre.}\label{fig:strip}
+\end{figure}
+
+\begin{lemma}\label{lem:sym}
+The coefficients $f_\omega$ are real and satisfy $f_{-\omega}=f_\omega$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:Fab}Taking the adjoint inside the trace and using cyclicity gives $\overline{F(z)}=F(\overline z)$. Next, let $F_{ab}$ be the trace in the definition of $F$. The factors $e^{\pm\ii zH}$ commute with $y$, and cycling them around the trace gives $F_{ab}(z)=F_{ba}(-z)$. The weights $p_ap_b$ are symmetric, so $F(-z)=F(z)$. The first identity gives $f_{-\omega}=\overline{f_\omega}$ and the second $f_{-\omega}=f_\omega$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sum}]
+\leavevmode\phantomsection\label{def:T}\emph{The boundary values.} At $z=t+\ii\beta/4$ one has $yB_a(z)y=RB_a(t)$, so
+\[
+ T(t):=F\Bigl(t+\frac{\ii\beta}4\Bigr)=\E_{a,b}\Tr\bigl(RB_a(t)B_b\,RB_a(t)B_b\bigr),
+\]
+and $F(t-\ii\beta/4)=\overline{T(t)}$. Put $X=yB_a(t)B_by$. Then $X-X^*=y[B_a(t),B_b]y$, hence
+\[
+ C(B_a,B_b,t)=2\norm{X}_2^2-2\operatorname{Re}\Tr X^2 .
+\]
+\leavevmode\phantomsection\label{def:M}Here $\Tr X^2$ is the trace in $T(t)$, and $\norm{X}_2^2=\Tr\bigl(B_a(t)RB_a(t)\,B_bRB_b\bigr)$. Averaging, $\E_{a,b}\norm X_2^2=\Tr(Q(t)Q)=\norm Q_2^2-\frac12\norm{Q(t)-Q}_2^2$. With $M=\norm Q_2^2$ and $G=\operatorname{Re}T$ this reads
+\begin{equation}\label{eq:g}
+ g(t):=M-G(t)=\tfrac12\bigl(\Cb(t)+\norm{Q(t)-Q}_2^2\bigr)\ge0 .
+\end{equation}
+
+\emph{The Fourier side.} By Lemma~\ref{lem:sym}, $\operatorname{Re}F(t+\ii v)=\sum_\omega f_\omega\cosh(\omega v)\cos\omega t$. Since $f_\omega$ is even, $\sum_\omega f_\omega e^{-\omega v}\cos\omega t$ equals this cosh sum. Therefore $G(t)=\sum_\omega c_\omega\cos\omega t$ with $c_\omega=f_\omega\cosh(\beta\omega/4)$, and
+\begin{equation}\label{eq:fourier}
+ g(t)-g(0)=\sum_\omega c_\omega(1-\cos\omega t).
+\end{equation}
+Differentiating $T(t)=\sum_\omega f_\omega e^{-\beta\omega/4}e^{\ii\omega t}$ at $t=0$ and using that $f_\omega$ is even gives
+\[
+ -\operatorname{Im}T'(0)=\sum_\omega f_\omega\,\omega\sinh\frac{\beta\omega}4=\sum_\omega c_\omega\,\omega\tanh\frac{\beta\omega}4 .
+\]
+On the other side, the two occurrences of $B_a(t)$ in $T$ give equal contributions by cyclicity, so $T'(0)=2\ii\,\E_{a,b}\Tr(R[H,B_a]B_bRB_aB_b)$, and $-\operatorname{Im}T'(0)=d$.
+
+\emph{The kernel.} For real $\omega$,
+\begin{equation}\label{eq:kernel}
+ \int_{\R}K(\lambda t)\,(1-\cos\omega t)\,\diff t=\frac{\beta^2}{4\pi}\,\omega\tanh\frac{\beta\omega}4 .
+\end{equation}
+Indeed, put $u=\lambda t$ and $\nu=\omega/\lambda$. Since $K(u)\,\diff u=-\diff(1/\sinh u)$, integration by parts turns the integral into $(\nu/\lambda)\int_{\R}\sin(\nu u)/\sinh u\,\diff u=(\nu/\lambda)\,\pi\tanh(\pi\nu/2)$.
+
+Multiplying \eqref{eq:fourier} by $K(\lambda t)$ and integrating gives $\int K(\lambda t)(g(t)-g(0))\,\diff t=\beta^2d/4\pi$, which with \eqref{eq:g} is \eqref{eq:sum}. For commuting $B_a$ one has $\Cb(0)=0$, and by \eqref{eq:kernel}
+\[
+ \int_{\R}K(\lambda t)\norm{Q(t)-Q}_2^2\,\diff t=\sum_{r,s}|Q_{rs}|^2\int_{\R}K(\lambda t)\,2(1-\cos\omega_{rs}t)\,\diff t=\frac{\beta^2}{2\pi}\sum_{r,s}|Q_{rs}|^2\omega_{rs}\tanh\frac{\beta\omega_{rs}}4 ,
+\]
+which gives \eqref{eq:static}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{fig_kernel}
+\caption{Left: the kernel of the sum rule and two smaller kernels used below. Near $u=0$ it behaves like $u^{-2}$, so the identity also controls early times. Right: the weight it gives to a frequency, which is quadratic for $\beta|\omega|\ll1$ and linear for $\beta|\omega|\gg1$.}\label{fig:kernel}
+\end{figure}
+
+Figure~\ref{fig:kernel} shows the kernel and the weight $\omega\tanh(\beta\omega/4)$.
+
+\subsection{One pair of probes}
+\leavevmode\phantomsection\label{def:QA}For a Hermitian operator $A$ write $Q_A=ARA$ and $\delta_A(t)=Q_A(t)-Q_A$.
+\begin{theorem}\label{thm:pair}
+Let $A$ and $B$ be commuting Hermitian operators. Then (see Figure~\ref{fig:pair})
+\begin{equation}\label{eq:pair}
+ \int_{\R}K(\lambda t)\Bigl[C(A,B,t)+\Tr\bigl(\delta_A(t)\,\delta_B(t)\bigr)\Bigr]\diff t=\frac{\beta^2}{2\pi}\,d(A,B).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:sum} to the family $\{A,B\}$ with probabilities $p$ and $1-p$. Both sides are combinations of the polynomials $p^2$, $(1-p)^2$ and $p(1-p)$, which are linearly independent. Compare the coefficients of $p(1-p)$ and use $d(A,B)=d(B,A)$ and $C(B,A,t)=C(A,B,-t)$. The function $C(A,B,t)$ alone need not be even in $t$; since the kernel is even, it has the same integral as $C(B,A,t)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[s/.style={circle,draw,inner sep=2.2pt,font=\small}]
+\foreach \i/\x/\y in {1/0/0,2/1.5/0.7,3/3/0,4/1.5/-0.7} {\node[s] (a\i) at (\x,\y) {};}
+\node[above left] at (a1) {$A$}; \node[above right] at (a3) {$B$};
+\draw[thick] (a1)--(a2)--(a3); \draw[thick] (a1)--(a4)--(a3);
+\node[font=\small] at (1.5,-1.4) {no term holds both: $d(A,B)=0$};
+\begin{scope}[xshift=6cm]
+\foreach \i/\x/\y in {1/0/0,2/1.5/0.7,3/3/0,4/1.5/-0.7} {\node[s] (b\i) at (\x,\y) {};}
+\node[above left] at (b1) {$A$}; \node[above right] at (b3) {$B$};
+\draw[thick] (b1)--(b2)--(b3); \draw[thick] (b1)--(b4)--(b3); \draw[very thick,dashed] (b1)--(b3);
+\node[font=\small] at (1.5,-1.4) {direct coupling: $d(A,B)$ may be nonzero};
+\end{scope}
+\end{tikzpicture}
+\caption{The right side of \eqref{eq:pair} sees only the terms of $H$ that act on the sites of both probes.}\label{fig:pair}
+\end{figure}
+
+\begin{corollary}[probes with no common term]\label{cor:nocommon}
+Let $A$ and $B$ act on different sites, and suppose no term of $H$ acts on both. Then
+\[
+ \int_{\R}K(\lambda t)\,C(A,B,t)\,\diff t=-\int_{\R}K(\lambda t)\Tr\bigl(\delta_A(t)\delta_B(t)\bigr)\diff t .
+\]
+\end{corollary}
+\begin{proof}
+By \eqref{eq:dcomm}, $[B,[H,A]]$ receives contributions only from terms of $H$ that act on both sites, so $d(A,B)=0$.
+\end{proof}
+So two uncoupled probes can fail to commute, in the weighted sense, only to the extent that the fluctuations $\delta_A$ and $\delta_B$ are anticorrelated.
+
+\begin{corollary}[one kick]\label{cor:kick}
+\leavevmode\phantomsection\label{def:SB}Let $B$ be Hermitian and unitary, and let $S_B=S(B\rho B\,\Vert\,\rho)$ be the relative entropy created by applying $B$ to the Gibbs state. Then
+\[
+ \int_{\R}K(\lambda t)\Bigl[C(B,B,t)+\norm{B(t)RB(t)-BRB}_2^2\Bigr]\diff t=\frac{\beta}{\pi}\,S_B .
+\]
+If $A$ and $B$ are commuting Hermitian unitaries, then
+\[
+ \int_{\R}K(\lambda t)\,C(A,B,t)\,\diff t\le\frac{\beta^2}{2\pi}d(A,B)+\frac{\beta}{\pi}\sqrt{S_AS_B}.
+\]
+\end{corollary}
+\begin{proof}
+For a Hermitian unitary, \eqref{eq:dcomm} gives $d(B,B)=2\bigl(\Tr(\rho BHB)-\Tr(\rho H)\bigr)$, twice the energy injected by the kick. Since $\log\rho=-\beta H-\log\Tr e^{-\beta H}$, the relative entropy is $S_B=\beta\bigl(\Tr(\rho BHB)-\Tr(\rho H)\bigr)$. The first display is \eqref{eq:sum} for the family $\{B\}$. It shows that $\int K(\lambda t)\norm{\delta_B(t)}_2^2\diff t\le\beta S_B/\pi$, and the second display follows from \eqref{eq:pair}, the Cauchy--Schwarz inequality and $C(B,B,t)\ge0$.
+\end{proof}
+
+\section{The static side for few-body Hamiltonians}\label{sec:double}
+The next three statements bound the right side of the sum rule by the number of sites alone. Figures~\ref{fig:freq} and~\ref{fig:double} show the two ingredients.
+
+\begin{definition}\label{def:kbody}
+\leavevmode\phantomsection\label{def:width}$H$ is \emph{$k$-body with width $J$} on $n$ sites if $H=\sum_{|Z|\le k}h_Z$ with $h_Z$ Hermitian and supported on the sites in $Z$, and $\inf_{a\in\R}\norm{H-a}\le nJ$.
+\end{definition}
+
+\begin{lemma}\label{lem:bern}
+\leavevmode\phantomsection\label{def:D}Let $D=\sum_iD_i$ be a sum of commuting Hermitian contractions and $M=\sum_Zm_Z$ a Hermitian operator such that each $m_Z$ commutes with all $D_i$ except at most $k$ of them. Then $\norm{[D,[D,M]]}\le4k^2\inf_c\norm{M-c}$ and $\norm{[D,M]}\le 2k\inf_c\norm{M-c}$.
+\end{lemma}
+\begin{proof}
+Diagonalize the $D_i$ together, with eigenvalues $\delta_i(x)\in[-1,1]$ on the basis vector $x$. If $m_Z$ commutes with $D_i$, then $\langle x|m_Z|x'\rangle$ vanishes unless $\delta_i(x)=\delta_i(x')$. Hence in every nonzero entry of $m_Z$ the difference $\sum_i(\delta_i(x)-\delta_i(x'))$ lies in $[-2k,2k]$. So for unit vectors $u,v$ the function $f(s)=\langle u|e^{\ii sD}(M-c)e^{-\ii sD}|v\rangle$ is a finite exponential sum with frequencies in $[-2k,2k]$, bounded on $\R$ by $\norm{M-c}$. Bernstein's inequality \cite[Ch.~11]{Boas} gives $|f'(0)|\le 2k\sup|f|$ and $|f''(0)|\le4k^2\sup|f|$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex]
+\draw[->] (-6,0)--(6,0) node[right] {frequency};
+\foreach \x in {-4,-2.5,-1.2,0,1.2,2.5,4} {\draw[thick] (\x,0)--(\x,{0.9-0.12*abs(\x)});}
+\draw (-4,0.05)--(-4,-0.15) node[below] {$-2k$};
+\draw (4,0.05)--(4,-0.15) node[below] {$2k$};
+\node at (0,1.35) {frequencies of $s\mapsto e^{\ii sD}Me^{-\ii sD}$};
+\node[font=\small] at (0,-0.75) {independent of $n$ and of the number of terms};
+\end{tikzpicture}
+\caption{Each term of $M$ feels at most $k$ of the probes, so conjugation by the sum of all $n$ probes produces no frequency larger than $2k$.}\label{fig:freq}
+\end{figure}
+
+\begin{lemma}\label{lem:double}
+Let $H$ be $k$-body with width $J$, and let $B_i$, $1\le i\le n$, be a Hermitian contraction on site $i$. For the uniform family $\{B_i\}$, $d\le4k^2J/n$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:Bi}On two copies of the space put $D=\sum_iB_i\otimes B_i^{\mathsf T}$, and identify vectors with matrices by $(A\otimes C^{\mathsf T})|X\rangle=|AXC\rangle$. Expanding both commutators and using \eqref{eq:dcomm} gives the identity
+\begin{equation}\label{eq:double}
+ n^2d=\langle R|\,[D,[H\otimes 1,D]]\,|R\rangle .
+\end{equation}
+The operators $B_i\otimes B_i^{\mathsf T}$ are commuting contractions, the term $h_Z\otimes1$ commutes with those having $i\notin Z$, and $\langle R|R\rangle=\Tr\rho=1$. Lemma~\ref{lem:bern} applies with $M=H\otimes1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[s/.style={circle,draw,inner sep=2.4pt},>=Latex]
+\foreach \i in {1,...,6} {\node[s] (t\i) at (1.3*\i,1.3) {}; \node[s] (b\i) at (1.3*\i,0) {}; \draw[<->,densely dashed] (t\i)--(b\i);}
+\draw[rounded corners,thick] (2.25,1.02) rectangle (5.55,1.6);
+\node[above] at (3.9,1.62) {one term $h_Z$ of $H$ (first copy only)};
+\node[left] at (1.0,1.3) {copy 1}; \node[left] at (1.0,0) {copy 2};
+\node[below] at (4.55,-0.35) {dashed: $B_i\otimes B_i^{\mathsf T}$, summed to $D$};
+\end{tikzpicture}
+\caption{The doubled space of Lemma~\ref{lem:double}. The vector $R=\rho^{1/2}$ lives on the two copies; $H$ acts on one of them.}\label{fig:double}
+\end{figure}
+
+\begin{theorem}\label{thm:fewbody}
+Under the hypotheses of Lemma~\ref{lem:double},
+\[
+ \int_{\R}K(\lambda t)\Bigl(\Cb(t)+\norm{Q(t)-Q}_2^2\Bigr)\diff t\le\frac{2\beta^2k^2J}{\pi n}.
+\]
+\end{theorem}
+\begin{proof}
+Combine Theorem~\ref{thm:sum} and Lemma~\ref{lem:double}; the probes on different sites commute.
+\end{proof}
+
+\section{Growth in time and the scrambling time}\label{sec:growth}
+\leavevmode\phantomsection\label{def:Delta}Figure~\ref{fig:env} shows the shape of the resulting bound. Let $\Delta=M-F(0)$, with $M=\norm Q_2^2$, be the value of $g$ at the centre of the strip, the averaged static defect of \cite[Prop.~1]{MLD}, and let $L=\E_a\norm{[H,B_a]R}_2$ be the average thermal local energy of the probes.
+
+\begin{theorem}\label{thm:env}
+Let the $B_a$ be commuting Hermitian contractions. Then
+\begin{equation}\label{eq:defect}
+ \Delta\le\frac{\beta}{2\pi}\,d,
+\end{equation}
+and for all real $t$
+\begin{equation}\label{eq:env}
+ \Cb(t)\le4\sqrt{\beta L\,\Delta\cosh\lambda t}+8\,\Delta\cosh\lambda t .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The function $g_{\rm in}(z)=M-\operatorname{Re}F(z)$ is harmonic and bounded in the strip and equals $g(t)\ge0$ on both edges, so it is nonnegative inside; here $g(0)=0$ because the probes commute. The Poisson formula at the centre of a strip of width $\beta/2$ reads
+\[
+ \Delta=\frac2\beta\int_{\R}\frac{g(t)}{\cosh\lambda t}\,\diff t .
+\]
+Now $1/\cosh u\le K(u)$, and $\int K(\lambda t)g(t)\,\diff t=\beta^2d/4\pi$ by Theorem~\ref{thm:sum}. This proves \eqref{eq:defect}.
+
+For \eqref{eq:env}, the derivative of $T$ is $T'(t)=2\ii\,\E_{a,b}\Tr(R[H,B_a(t)]B_bRB_a(t)B_b)$, so $|T'(t)|\le2L$ by the Cauchy--Schwarz inequality. The bounded analytic function $F'$ is therefore at most $2L$ on both edges, hence in the whole strip. Consequently, for $0<\varepsilon\le\beta/4$,
+\[
+ g(t)\le g_{\rm in}\Bigl(t+\ii\bigl(\tfrac\beta4-\varepsilon\bigr)\Bigr)+2L\varepsilon .
+\]
+The map $z\mapsto e^{\lambda z}$ sends the strip to the right half plane. Harnack's inequality there, $h(w)\le h(1)\,(|w|^2+1)/\operatorname{Re}w$ for positive harmonic $h$, with $h(1)=\Delta$, gives $g_{\rm in}(t+\ii v)\le2\Delta\cosh\lambda t/\cos\lambda v$. At $v=\beta/4-\varepsilon$ one has $\cos\lambda v=\sin\lambda\varepsilon\ge4\varepsilon/\beta$. Since $\Cb\le2g$,
+\[
+ \Cb(t)\le\frac{\beta\Delta\cosh\lambda t}{\varepsilon}+4L\varepsilon .
+\]
+Take $\varepsilon=\min\{\beta/4,(\beta\Delta\cosh\lambda t/4L)^{1/2}\}$. In the first case the bound is at most $8\Delta\cosh\lambda t$, in the second it equals $4(\beta L\Delta\cosh\lambda t)^{1/2}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{fig_env}
+\caption{The envelope \eqref{eq:env} with $\Delta=2k^2\beta J/(\pi n)$, $\beta J=1/4$, $k=2$ and $\beta L=1$. A hundredfold larger system crosses any fixed level later by $\log 100$ in units of $\beta/2\pi$.}\label{fig:env}
+\end{figure}
+
+\begin{corollary}\label{cor:time}
+Let $H$ be $k$-body with width $J$, let $B_i$ be one contraction per site, and suppose $\beta J$ and $\beta L$ are bounded. For every $\theta>0$ there is $c$, independent of $n$, such that $\Cb(t)\ge\theta$ implies $|t|\ge(\beta/2\pi)(\log n-c)$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:defect} and Lemma~\ref{lem:double}, $\Delta\le2k^2\beta J/\pi n$. Insert this into \eqref{eq:env} and \leavevmode\phantomsection\label{def:n1}use $\cosh\lambda t\le e^{\lambda|t|}$.
+\end{proof}
+The quantity $L$ is bounded, for instance, when the terms of $H$ touching any given site have total norm at most $J'$ and $\beta J'$ is bounded, since then $\norm{[H,B_i]}\le2J'$. The next section removes this condition.
+
+\begin{remark}[locality cannot be \leavevmode\phantomsection\label{def:n2}dropped]\label{rem:local}
+Let $P=Z_1Z_2\cdots Z_n$ be the product of all the Pauli $Z$ operators of $n$ qubits, $H=nJP$, and $B_i=X_i$. This $H$ has width $J$ but its single term touches every site. Each $X_i$ anticommutes with $P$, so $X_i(t)=e^{2\ii tH}X_i$ and for $i\ne j$
+\[
+ [X_i(t),X_j]=2\ii\sin(2nJt)\,P\,X_iX_j .
+\]
+The operator $PX_iX_j$ is unitary and commutes with $\rho$, hence $C(X_i,X_j,t)=4\sin^2(2nJt)$. All pairs reach the largest possible value at the time $\pi/4nJ$, which tends to zero. The bound on the number of sites in each term is what rules this out.
+\end{remark}
+
+\subsection{How long the growth can be fast}\label{sec:magnitude}
+The chaos bound of \cite{MSS} limits the exponent of the growth. The sum rule also limits the size of the prefactor in terms of the exponent. For ladder-type large-$N$ theories, Gu and Kitaev \cite{GuK} derived an identity in which the prefactor of the commutator carries the factor $\cos(\mu\beta/4)$, where $\mu$ is the exponent; this factor vanishes at $\mu=2\pi/\beta$. The next theorem is an inequality of the same kind with no ladder approximation.
+
+\begin{theorem}\label{thm:magnitude}
+\leavevmode\phantomsection\label{def:t0}Let $H$ be $k$-body with width $J$ and $B_i$ one contraction per site. Let $0\le t_0<t_1$, $a>0$ and $\mu\in\R$, and suppose that $\Cb(t)\ge (a/n)e^{\mu t}$ for all $t\in[t_0,t_1]$. Then
+\begin{equation}\label{eq:magnitude}
+ a\int_{t_0}^{t_1}e^{-(\lambda-\mu)t}\,\diff t\le\frac{\beta^2k^2J}{2\pi}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The function $\Cb$ is nonnegative and even, and $K(\lambda t)\ge2e^{-\lambda|t|}$. Hence $\int_{\R}K(\lambda t)\Cb(t)\,\diff t\ge(4a/n)\int_{t_0}^{t_1}e^{-(\lambda-\mu)t}\diff t$. By Theorem~\ref{thm:fewbody} the left side is at most $2\beta^2k^2J/\pi n$.
+\end{proof}
+The number of sites has cancelled. Three consequences follow, with $a$ and $t_0$ independent of $n$.
+\begin{corollary}\label{cor:magnitude}
+Under the hypotheses of Theorem~\ref{thm:magnitude} the following hold.
+\begin{enumerate}
+\item At the maximal exponent $\mu=\lambda$ the growth lasts a bounded number of thermal times: $\lambda(t_1-t_0)\le\beta k^2J/a$.
+\item If the growth persists on intervals with $t_1\to\infty$ along a sequence of systems, then $\mu<\lambda$, and $\delta=1-\mu/\lambda$ satisfies $\delta\,e^{\lambda\delta t_0}\ge a/(\beta k^2J)$.
+\item Growth at the exponent $\lambda$ up to the time $(\beta/2\pi)\log n$ requires $\beta k^2J\ge a(\log n-\lambda t_0)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For (1) and (3) the integrand in \eqref{eq:magnitude} equals one. For (2) let $t_1\to\infty$ in \eqref{eq:magnitude}: the integral diverges unless $\mu<\lambda$, and then it equals $e^{-(\lambda-\mu)t_0}/(\lambda-\mu)$.
+\end{proof}
+So at a fixed value of $\beta J$ a large system cannot follow $e^{2\pi t/\beta}$ with a fixed prefactor over its whole scrambling time. Either the exponent is smaller than $2\pi/\beta$ by the amount in (2), or the prefactor tends to zero, or the coupling $\beta J$ grows at least like $\log n$. Figure~\ref{fig:allowed} shows the region of (2). From Euclidean operator growth, Avdoshkin and Dymarsky \cite{AD} proposed an upper bound on the exponent below $2\pi/\beta$, under a conjectured link between Lanczos coefficients and the exponent.
+
+\begin{remark}[the power of $\beta$ in (2)]\label{rem:sharp}
+\leavevmode\phantomsection\label{def:s}The model of Sachdev, Ye and Kitaev shows that the deficit $\delta$ can be as small as a constant over $\beta$ at large $\beta$. Take $q$-body interactions of strength $\mathcal J$, at leading order in $1/N$ and $1/q$. The exponent is $\mu=v\lambda$, where $\beta\mathcal J=\pi v/\cos(\pi v/2)$, so that $\delta=1-v$ is close to $2/\beta\mathcal J$ at strong coupling \cite{MStan}. Write $s=\lambda t$ and let $\theta\in\{0,\pi\}$ say in which of the two ways the fermions alternate on the thermal circle. The growing part of the out-of-time-order four-point function is a constant over $N$ times $\cos(v(\pi/2-\theta-\ii s))/\cos(\pi v/2)$ \cite[Eq.~(3.19)]{CMS}. The squared anticommutator contains the sum of the two values of $\theta$. The factors that depend on the separations of the two pairs are the same for both values. The sum of the two cosines is $2\cos(\pi v/2)\cosh(vs)$, so the factor $\cos(\pi v/2)$ cancels and $2\cosh(vs)$ remains. Hence the prefactor $a$ stays of order one as $\beta$ grows, and Corollary~\ref{cor:magnitude}(2) gives $\delta\ge a/\beta k^2J$ up to a factor close to one, the same power of $\beta$ as the true deficit, provided $k^2J$ is of the order of $\mathcal J$; at large $q$ one has $k$ of order $q$ and a width per site of order $\mathcal J/q^2$. These large-$N$ formulas are not theorems, and nothing else in this paper depends on them.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\input{fig_allowed}
+\caption{Corollary~\ref{cor:magnitude}(2). Growth $(a/n)e^{\mu t}$ that persists for a long time is possible only below the curve, for the indicated starting times $\tau=2\pi t_0/\beta$. At the maximal exponent, the right end, the prefactor must vanish.}\label{fig:allowed}
+\end{figure}
+
+\section{Separate probes, separate times, and the ordinary commutator}\label{sec:separate}
+The proofs of the theorems of this section, and of Theorem~\ref{thm:matrix}, are in Appendix~\ref{app:proofs}.
+\leavevmode\phantomsection\label{def:cij}Now let each pair choose its own time. Fix one Hermitian contraction $B_i$ per site, let $T>0$, and put $c_{ij}=\sup_{|t|\le T}C(B_i,B_j,t)$. Let $\E_{ij}$ be the uniform average over the $n^2$ pairs.
+
+\begin{lemma}\label{lem:first}
+\leavevmode\phantomsection\label{def:mi}With $m_i=\sum_{r,s}\rho_s|(B_i)_{rs}|^2|E_r-E_s|$ one has $\E_im_i\le L_1:=2k^2J+2/(e\beta)$.
+\end{lemma}
+\begin{proof}
+The signed sum satisfies
+\[
+\sum_{r,s}\rho_s|(B_i)_{rs}|^2(E_r-E_s)=\tfrac12\Tr(\rho[B_i,[H,B_i]]).
+\]
+Averaging $\Tr\rho[D_\sigma,[H,D_\sigma]]$ over independent signs $\sigma_i=\pm1$, with $D_\sigma=\sum_i\sigma_iB_i$, removes the cross terms, and Lemma~\ref{lem:bern} bounds the result, so the average signed sum is at most $2k^2J$. The absolute sum exceeds the signed sum by twice the part with $u=E_s-E_r>0$. There $u\rho_s=ue^{-\beta u}\rho_r\le\rho_r/e\beta$, and $\sum_{r,s}\rho_r|(B_i)_{rs}|^2\le1$.
+\end{proof}
+
+\begin{theorem}\label{thm:sep}
+Let $H$ be $k$-body with width $J$. Then
+\[
+ \bigl(\E_{ij}c_{ij}\bigr)^3\le\frac{1024}{\pi}\,k^2\beta J\Bigl(2k^2\beta J+\frac2e\Bigr)\frac{e^{2\pi T/\beta}}{n}.
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:slope}
+Let $A$ and $B$ be Hermitian contractions, $N$ a contraction, $R=\rho^{1/2}$, and $m(M)=\sum_{r,s}\rho_s|M_{rs}|^2|E_r-E_s|$ as in Lemma~\ref{lem:first}. Then
+\[
+ \bigl|\Tr\bigl(R\,[H,A]\,B\,R\,N\bigr)\bigr|\le\sqrt{m(A)\,m(B)}+\frac4\beta .
+\]
+\end{lemma}
+
+\begin{theorem}\label{thm:sep2}
+Let $H$ be $k$-body with width $J$. Then
+\[
+ \bigl(\E_{ij}c_{ij}\bigr)^2\le\frac{16}\pi\,k^2\beta J\Bigl(2k^2\beta J+\frac2e+4\Bigr)\frac{e^{2\pi T/\beta}}{n}.
+\]
+\end{theorem}
+
+Here every pair chooses its own time and the power is two, as in Theorem~\ref{thm:one}, where only one probe chooses. For $k^2\beta J$ bounded it excludes a positive fraction of pairs from reaching a fixed height $\eta$ before $T=(\beta/2\pi)(\log n-O(1))$, whatever times they pick. Theorem~\ref{thm:sep} has the power three; it is kept as the argument that needs only Lemma~\ref{lem:first} and not Lemma~\ref{lem:slope}. Propositions~\ref{prop:sharp} and~\ref{prop:split}, proved after Lemma~\ref{lem:slope}, improve the last summand $4$ of Theorem~\ref{thm:sep2} to $2.43$.
+
+\begin{theorem}\label{thm:one}
+Let $H$ be $k$-body with width $J$, and let $B_i$, one per site, be Hermitian contractions. Then
+\[
+ \Bigl(\E_j\sup_{|t|\le T}\frac1n\sum_{i\ne j}C(B_i,B_j,t)\Bigr)^2\le\frac{320}{\pi}\,k^2\beta J\Bigl(2k^2\beta J+\frac2e\Bigr)\frac{e^{2\pi T/\beta}}{n}.
+\]
+\end{theorem}
+
+Each probe $j$ may choose the time at which its commutator with all the others is largest, and the average over $j$ is still small until $(\beta/2\pi)\log n$.
+
+
+Figure~\ref{fig:bins} shows the energy cut used for the second claim below. The same conclusion holds with the supremum taken over all contractions on the two sites, and also for the unregularized square $C_u(A,B,t)=\norm{[A(t),B]\rho^{1/2}}_2^2$. Let sites have dimension at most $q$, \leavevmode\phantomsection\label{def:n3}let $\mathcal A_i$ be the unit ball of the operators on site $i$, and for $x=r$ (regularized, $C_r=C$) or $x=u$ set
+\[
+ D_x(T)=\frac1{n^2}\sum_{i\ne j}\ \sup_{A\in\mathcal A_i,\,B\in\mathcal A_j,\,|t|\le T}C_x(A,B,t).
+\]
+
+\begin{theorem}\label{thm:ord}
+Let $H$ be $k$-body with width $J$ on sites of dimension at most $q$. If $k$ is fixed, $\beta J$ is bounded and $\log n-2\pi T/\beta\to\infty$, then $D_r(T)\to0$ and $D_u(T)\to0$, uniformly over such Hamiltonians, at a rate that depends on $q$, $k$ and the bound on $\beta J$.
+\end{theorem}
+
+\emph{Other orderings.} Put $X=[A(t),B]$ and $C_s=\Tr(\rho^{1-s}X^\dagger\rho^sX)$ for $0\le s\le1$, so that $C_{1/2}=C_r$ and $C_0=C_u$. In an eigenbasis of $H$ with weights $p_m$, $C_s=\sum_{m,n}|X_{mn}|^2p_n^{1-s}p_m^{s}$. This is convex in $s$, and it is unchanged under $s\to1-s$ because $X$ is anti-Hermitian. Hence $C_r\le C_s\le C_u$, and Theorem~\ref{thm:ord} covers every $s$. The gap is $C_u-C_r=\frac12\norm{[R,X]}_2^2$ with $R=\rho^{1/2}$, a skew information \cite{TSU}. The Jacobi identity gives $[R,X]=-[A(t),[B,R]]-[B,[R,A(t)]]$, and $[R,A(t)]$ has the norm of $[R,A]$. So for contractions $A,B$ and at all times
+\[
+ 0\le C_u(A,B,t)-C_r(A,B,t)\le 2\bigl(\norm{[R,A]}_2+\norm{[R,B]}_2\bigr)^2 .
+\]
+The right side does not involve the dynamics of the two probes.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.52]
+\draw (0,0) grid (8,8);
+\foreach \i in {0,...,7} {\fill[black!35] (\i,7-\i) rectangle (\i+1,8-\i);}
+\foreach \i in {0,...,6} {\fill[black!15] (\i+1,7-\i) rectangle (\i+2,8-\i); \fill[black!15] (\i,6-\i) rectangle (\i+1,7-\i);}
+\draw (0,0) grid (8,8);
+\node[below] at (4,-0.2) {energy of the incoming state, bins of width $\Lambda$};
+\node[rotate=90,above] at (-0.2,4) {outgoing state};
+\node[right,align=left] at (8.6,5) {shaded: $Y_0$\\ $\|R^{-1}Y_0R\|\le 3e^{\beta\Lambda}$};
+\node[right,align=left] at (8.6,2.6) {white: $Y-Y_0$\\ energy change at least $\Lambda$,\\ small by the first moment};
+\end{tikzpicture}
+\caption{The energy cut in the proof of Theorem~\ref{thm:ord}.}\label{fig:bins}
+\end{figure}
+
+\section{Infinite temperature: a bound on operator size}\label{sec:size}
+At $\beta=0$ the sum rule says nothing, since both sides vanish to leading order. For spins with two-body interactions there is a direct argument. It needs no bound on the sum of the couplings at a site. It needs the matrix of couplings to have a bounded norm, with their signs kept. With the strengths of the terms in place of the signed couplings, a bound of this kind follows from the path bound of Chen and Lucas \cite{ChenLucas}; the signs are what the argument below adds.
+
+On $n$ qubits let
+\[
+ H=\sum_{a<b}\sum_{\alpha,\gamma=1}^3h^{\alpha\gamma}_{ab}\,\sigma^\alpha_a\sigma^\gamma_b+\sum_a\sum_{\alpha=1}^3f^\alpha_a\,\sigma^\alpha_a
+\]
+\leavevmode\phantomsection\label{def:g}with real coefficients. Let $h$ be the symmetric $3n\times3n$ matrix with entries $h^{\alpha\gamma}_{ab}=h^{\gamma\alpha}_{ba}$ and zero diagonal blocks, and let $g$ be its operator norm. The fields $f$ are arbitrary. Expand an operator in Pauli strings $S$, $O=\sum_Sc_SS$, with $\sum_S|c_S|^2=1$, and let $\mathsf N(O)=\sum_S|c_S|^2|S|$, where $|S|$ is the number of sites on which $S$ is not the identity.
+
+\begin{theorem}\label{thm:size}
+For all $t$, $\mathsf N(O(t))\le\mathsf N(O)\,e^{4\sqrt2\,g|t|}$. The same holds if $h$ and $f$ depend on time and $g$ is the supremum of the norm of $h$.
+\end{theorem}
+\begin{proof}
+Regard operators as vectors with the orthonormal basis of Pauli strings. Then $O(t)$ solves $\partial_tO=\mathcal LO$ with $\mathcal L=\ii[H,\cdot\,]$ anti-Hermitian. \leavevmode\phantomsection\label{def:n4}Write $\mathcal L=\mathcal L_++\mathcal L_-+\mathcal L_0$ according to whether the number of occupied sites goes up by one, down by one, or stays. The fields only contribute to $\mathcal L_0$, and $\mathcal L_-=-\mathcal L_+^\dagger$. Hence, with $\mathsf N$ now the number operator,
+\begin{equation}\label{eq:sizerate}
+ \partial_t\langle O|\mathsf N|O\rangle=\langle O|[\mathsf N,\mathcal L]|O\rangle=2\operatorname{Re}\langle O|\mathcal L_+|O\rangle .
+\end{equation}
+At a site $a$ \leavevmode\phantomsection\label{def:n5}let $T^\alpha_a$ act on the three non-identity Paulis by $T^\alpha_a|\sigma^\mu\rangle=\sum_\nu\epsilon_{\alpha\mu\nu}|\sigma^\nu\rangle$ and kill the identity, and \leavevmode\phantomsection\label{def:n6}let $b^\dagger_{a\gamma}$ turn the identity at $a$ into $\sigma^\gamma$ and kill everything else. A direct computation gives
+\[
+ \mathcal L_+=-2\sum_{a,\alpha}B^\dagger_{a\alpha}T^\alpha_a,\qquad B_{a\alpha}=\sum_{b,\gamma}h^{\alpha\gamma}_{ab}\,b_{b\gamma}.
+\]
+The matrices $T^\alpha_a$ are those of spin one, so $\sum_\alpha\norm{T^\alpha_a\Psi}^2$ is twice the weight of $\Psi$ on strings occupying $a$, and $\sum_{a,\alpha}\norm{T^\alpha_a\Psi}^2=2\langle\Psi|\mathsf N|\Psi\rangle$. Let $G$ be the matrix of inner products of the vectors $b_{b\gamma}\Phi$. It is positive with trace $\langle\Phi|\mathsf N|\Phi\rangle$. Therefore
+\[
+ \sum_{a,\alpha}\norm{B_{a\alpha}\Phi}^2=\operatorname{tr}(h^2G)\le g^2\langle\Phi|\mathsf N|\Phi\rangle .
+\]
+By the Cauchy--Schwarz inequality,
+\[
+ |\langle\Phi|\mathcal L_+|\Psi\rangle|\le2\sqrt2\,g\,\bigl(\langle\Phi|\mathsf N|\Phi\rangle\langle\Psi|\mathsf N|\Psi\rangle\bigr)^{1/2}.
+\]
+\leavevmode\phantomsection\label{def:n7}Put $\Phi=\Psi=O(t)$ in \eqref{eq:sizerate} and integrate. This gives $t\ge0$. For $t<0$ replace $H$ by $-H$.
+\end{proof}
+
+\begin{corollary}\label{cor:size}
+Let $O$ act on one site, with $\sum_S|c_S|^2=1$, and \leavevmode\phantomsection\label{def:n8}let $\sigma_j$ run over the three Paulis at site $j$. Then
+\[
+ \frac1n\sum_j\frac13\sum_{\sigma_j}2^{-n}\norm{[O(t),\sigma_j]}_2^2\le\frac{8}{3n}\,e^{4\sqrt2\,g|t|}.
+\]
+\end{corollary}
+\begin{proof}
+A string that is not the identity at $j$ anticommutes with two of the three Paulis there, so the left side equals $(8/3n)\,\mathsf N(O(t))$.
+\end{proof}
+
+So every single probe needs a time $\log n/4\sqrt2\,g-O(1/g)$ to disturb a fixed fraction of the other sites. For couplings $h^{\alpha\gamma}_{ab}=Jz^{\alpha\gamma}_{ab}/\sqrt n$ with independent standard Gaussians $z$, the norm is $g\le(2\sqrt3+o(1))J$ with high probability, so the time is at least of order $\log n/J$. A bound that adds the absolute values of the couplings sees $\sqrt n\,J$ here. The norm cannot be dropped. If one spin is coupled to all others with strength of order one, then $g$ is of order $\sqrt n$, and Lucas reports that out-of-time-order correlators in such star graphs can grow in a time independent of $n$ \cite{LucasStar}, although the energy of the model is extensive. Yin and Lucas follow the operator size in the same way for all-to-all interactions, with a bound on the size of each coupling \cite{YinLucas}. If every coupling is at most $J/n^{\alpha}$ in absolute value and $\alpha>1/2$, they prove that scrambling takes a time of order at least $n^{\alpha-1/2}/J$. Theorem~\ref{thm:size} gives $n^{\alpha-1}\log n/J$ for the worst signs, which is weaker, and $n^{\alpha-1/2}\log n/J$ for random signs, which is stronger by the logarithm. For random models at fixed nonzero temperature see \cite{MLD}.
+
+The same proof works for sites of any dimension $q$. \leavevmode\phantomsection\label{def:n9}Let $\tau_\mu$, $1\le\mu<q^2$, be traceless Hermitian matrices with $\Tr(\tau_\mu\tau_\nu)=q\,\delta_{\mu\nu}$, take $\tau_\mu$ in place of the Paulis in $H$ and in the strings, and \leavevmode\phantomsection\label{def:n10}let $T^\mu_a$ be $\ii[\tau_\mu,\cdot\,]$ at the site $a$. Then $\mathcal L_+=\sum_{a,\mu}B^\dagger_{a\mu}T^\mu_a$, and $\sum_\mu[\tau_\mu,[\tau_\mu,X]]=2q^2X$ for every traceless $X$, so that $\sum_{a,\mu}\norm{T^\mu_a\Psi}^2=2q^2\langle\Psi|\mathsf N|\Psi\rangle$ and
+\begin{equation}\label{eq:qudit}
+ \mathsf N(O(t))\le\mathsf N(O)\,e^{2\sqrt2\,q\,g|t|}.
+\end{equation}
+If the signs are given up, more is known. Write $H=\sum_{a<b}h_{ab}+\sum_af_a$ with Hermitian terms on pairs and on single sites, and \leavevmode\phantomsection\label{def:n11}let $\Gamma$ be the symmetric $n\times n$ matrix with entries $\Gamma_{ab}=\norm{h_{ab}}$ and zero diagonal. Chen and Lucas \cite[Cor.~6]{ChenLucas} bound the normalized weight of $O(t)$ on strings occupying a site $b$, for $O$ on the site $a$, by the square of $(e^{2|t|\Gamma })_{ab}$. Summing over $b$ gives $\mathsf N(O(t))\le(e^{4|t|\Gamma })_{aa}\le e^{4\norm\Gamma|t|}$, in any local dimension and with a better rate than \eqref{eq:qudit} gives through the inequality $g\le\norm\Gamma$, which holds because the block of $h$ for the pair $a,b$ has norm at most $\norm{h_{ab}}$. The point of Theorem~\ref{thm:size} is that $g$ can be much smaller than $\norm\Gamma$: for the Gaussian couplings above, $g$ is of order $J$ while $\norm\Gamma$ is of order $\sqrt n\,J$.
+
+\leavevmode\phantomsection\label{def:star}The width $\norm H$ is not a substitute for $g$, even when $H$ does not depend on time. Let spin $0$ be coupled to spins $1,\dots,n$ by $H_1=JZ_0\sum_{a=1}^nZ_a$, so that $\norm{H_1}=nJ$. At $t=\pi/4J$ the operator $X_0(t)$ is a single Pauli string which occupies all $n+1$ sites, while an operator on any other site never occupies more than two. If $H$ may depend on time, such an operator can be spread as well: evolve $X_1$ with $H_1$ for a time $\pi/4J$, turn spin $0$ by a right angle about its $y$ axis, and evolve with $H_1$ for a time $\pi/4J$ again. Operators on typical sites can grow quickly without any time dependence. Lucas reports this for generic star models, from numerical work on small systems \cite{LucasStar}, and here is a case which can be solved (Figure~\ref{fig:star}). The model is integrable; Lucas treats it with random couplings and a weak field, following the autocorrelation of one outer spin \cite[Sec.~3.3]{LucasStar}. What is needed here is the size. Let $H=H_1+JX_0$, so that $\norm H\le(n+1)J$, and let $n\ge4$ be even. The $Z_a$, $a\ge1$, commute with $H$. With $U_m=\exp\bigl(\ii tJ(mZ_0+X_0)\bigr)$ and $W=Z_2+\cdots+Z_n$ one finds
+\[
+ X_1(t)=|{\uparrow}\rangle\langle{\downarrow}|_1\otimes V(W)+\text{adjoint},\qquad V(m)=U_{m+1}U_{m-1}^\dagger .
+\]
+The size of $X_1(t)$ is at least the sum over $b=2,\dots,n$ of the weight of $V(W)$ on strings occupying $b$. Keep only the configurations in which the $n-2$ outer spins other than $1$ and $b$ add to zero. Their probability is at least $1/\sqrt{2(n-2)}$, and in them that weight is $\delta^2=\norm{V(1)-V(-1)}_2^2/8$, where the norm is that of $2\times2$ matrices. At $t=1/J$ one has $\delta^2=0.5034\ldots>1/2$. Hence
+\[
+ \mathsf N\bigl(X_1(1/J)\bigr)\ge\frac{(n-1)\,\delta^2}{\sqrt{2(n-2)}}>\frac{\sqrt n}3 ,
+\]
+and the same holds for every outer spin. So the width gives no bound of the form $e^{ct}$, even for typical operators and with $H$ independent of time. The bounds on the scrambling time in the earlier sections are about thermal averages over pairs of probes and use the KMS condition.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,
+  leaf/.style={circle,draw,inner sep=0pt,minimum size=5.5mm,font=\footnotesize},
+  hit/.style={leaf,fill=black!25}]
+\node[circle,draw,thick,minimum size=8mm] (c) at (0,0) {$0$};
+\foreach \k/\s in {1/leaf,2/hit,3/leaf,4/leaf,5/hit,6/leaf,7/leaf,8/leaf,9/hit,10/leaf,11/leaf,12/leaf}{
+  \node[\s] (v\k) at ({90-30*(\k-1)}:2.2) {};
+  \draw (c) -- (v\k);
+}
+\node[leaf,very thick] at (v1) {$1$};
+\node[right] at (3.1,0.35) {$H=JZ_0\sum_{a\ge1}Z_a+JX_0$};
+\node[right] at (3.1,-0.45) {$\mathsf N\bigl(X_1(1/J)\bigr)>\sqrt n/3$};
+\end{tikzpicture}
+\caption{The solvable case. Each of the $n$ outer spins is coupled to the central spin $0$ and to nothing else. An operator put on outer spin $1$ has by the time $1/J$ a mean size above $\sqrt n/3$: it has reached many other outer spins (shaded, schematic) through the one spin they share.}
+\label{fig:star}
+\end{figure}
+
+The width is enough when the couplings look the same from every site, as for translation invariant couplings on a torus, of any range and any signs.
+
+\begin{theorem}\label{thm:transitive}
+Suppose that a group of permutations of the sites acts transitively and leaves the couplings unchanged, and that $\norm H\le nJ$. Then $g\le12K_{\rm G}J<22J$, where $K_{\rm G}$ is Grothendieck's constant. The fields are arbitrary.
+\end{theorem}
+\begin{proof}
+For vectors $m_a\in\R^3$ of length at most one \leavevmode\phantomsection\label{def:n12}let $\rho_m=\prod_a(1+m_a\cdot\sigma_a)/2$. The mean of $\Tr(\rho_mH)$ and $\Tr(\rho_{-m}H)$ is $\sum_{a<b}m_a^{T}h_{ab}m_b$, so $|m^{T}hm|\le2nJ$ for $m=(m_a)$. By polarization $|m^{T}hm'|\le4nJ$, and taking $m_a=x_a/\sqrt3$ with vectors of signs $x_a$ gives $|x^{T}hy|\le12nJ$ for all $x,y\in\{\pm1\}^{3n}$. \leavevmode\phantomsection\label{def:n13}Let $e_1,\dots,e_r$ be orthonormal eigenvectors of $h$ spanning the eigenspaces with eigenvalues of modulus $g>0$, \leavevmode\phantomsection\label{def:n14}let $s_1,\dots,s_r$ be the signs of the eigenvalues, and \leavevmode\phantomsection\label{def:n15}let $w_{a\alpha}=(e_k(a,\alpha))_{k\le r}\in\R^r$. The group commutes with $h$, hence with the projection onto the span of the $e_k$, so $\sum_\alpha|w_{a\alpha}|^2$ is the same at every site and therefore equals $r/n$. Thus $u_{a\alpha}=\sqrt{n/r}\,w_{a\alpha}$ and $v_{a\alpha}=(s_ku_{a\alpha,k})_{k\le r}$ have length at most one, and
+\[
+ \sum_{a,b,\alpha,\gamma}h^{\alpha\gamma}_{ab}\,u_{a\alpha}\cdot v_{b\gamma}=\frac nr\sum_ks_k\,e_k^{T}he_k=ng .
+\]
+By Grothendieck's inequality \cite{Pisier} the left side is at most $K_{\rm G}\cdot12nJ$, and $K_{\rm G}\le\pi/(2\log(1+\sqrt2))$ \cite{Krivine}.
+\end{proof}
+
+So for such couplings Theorem~\ref{thm:size} gives a time of order at least $\log n/J$ under the bound on the width alone, also when $H$ depends on time, provided that every $H(t)$ is invariant.
+
+\section{Examples}\label{sec:examples}
+\subsection{Majorana modes and SYK}
+\leavevmode\phantomsection\label{def:n16}Let $\gamma_1,\dots,\gamma_N$ be Majorana operators with $\gamma_i^2=1$ and $H$ an even Hamiltonian of degree at most $k$. With a second set \leavevmode\phantomsection\label{def:n17}$\tilde\gamma_i$ of the same kind, which does not enter $H$ and is taken in the maximally mixed state, the operators $B_i=\gamma_i\otimes\tilde\gamma_i$ are commuting Hermitian unitaries, a term of $H$ commutes with all $B_i$ outside its support, and for $i\ne j$ the number $C(B_i,B_j,t)$ is the squared anticommutator $\norm{\rho^{1/4}\{\gamma_i(t),\gamma_j\}\rho^{1/4}}_2^2$. The proofs of Sections~\ref{sec:sumrule}--\ref{sec:growth} use only these commutation properties, so their statements apply to fermions.
+
+The SYK model is $H=\sum_{i_1<\dots<i_4}J_{i_1\dots i_4}\chi_{i_1}\cdots\chi_{i_4}$ with $\chi_i=\gamma_i/\sqrt2$ and independent centred Gaussians of variance $6J^2/N^3$ \cite{MStan}.
+
+\begin{corollary}\label{cor:syk}
+For the SYK model with $N\ge2$ modes and every $i\ne j$,
+\[
+ \E\int_{\R}K(\lambda t)\,\norm{\rho^{1/4}\{\gamma_i(t),\gamma_j\}\rho^{1/4}}_2^2\,\diff t\le\frac{1.6\,\beta^2J}{N-1},
+\]
+the expectation being over the couplings.
+\end{corollary}
+\begin{proof}
+The Gaussian matrix series bound \cite[Thm.~4.6.1]{Tropp} gives $\E\norm H\le\sqrt{2v\log(2\cdot2^{N/2})}$ with $v=\norm{\E H^2}\le NJ^2/64$ on a space of dimension $2^{N/2}$ (for even $N$; add one mode otherwise), hence $\E\norm H\le0.15\,NJ$. By Lemmas~\ref{lem:bern} and~\ref{lem:double} with $k=4$, $d\le64\norm H/N^2$. So Theorem~\ref{thm:sum} gives $\E\int K(\lambda t)\Cb\le\beta^2\,\E d/2\pi\le1.6\,\beta^2J/N$. For $i=j$ the term in $\Cb$ is built on the commutator $[\gamma_i(t),\gamma_i]$ and not on the anticommutator; these $N$ terms are nonnegative and we drop them. The law of the couplings is invariant under permutations of the modes, so the left side of the corollary is the same for all $i\ne j$; this symmetry argument is the one used for random spins in \cite{MLD}. Averaging over the $N(N-1)$ ordered pairs gives the claim.
+\end{proof}
+By Markov's inequality the integral for a given pair is of order $1/N$ with probability close to one. Theorem~2 of \cite{MLD} is stronger in its probability estimate and controls the supremum over times; the proof above is short because the deterministic bound does the work. The same argument applies to any random $k$-body ensemble whose law is invariant under permutations of the sites together with the probes.
+
+\subsection{Confined matrix models}\label{sec:matrix}
+Let $H=-\Delta/2\mu+V(q)$ on $L^2(\R^p)$ with $\mu>0$, $V$ smooth and bounded below, and $\Tr e^{-sH}<\infty$ for all $s>0$, and \leavevmode\phantomsection\label{def:n18}let $\theta_1,\dots,\theta_n$ be smooth phases with bounded first and second derivatives and $\norm{D\theta}\le a$.
+
+\begin{theorem}\label{thm:matrix}
+For the probes $e^{\pm\ii\theta_i(q)}$, pairs chosen as in Section~\ref{sec:separate} satisfy the conclusion of Theorem~\ref{thm:ord} with a bound depending only on an upper bound of $\beta a^2/\mu$.
+\end{theorem}
+
+
+For $p_0$ Hermitian $N\times N$ matrices with a positive harmonic confinement plus $g\sum_{r<s}\norm{[X_r,X_s]}_2^2$, $g\ge0$, take as phases the $n=p_0N^2$ real entry coordinates, $\theta_i=aq_i$ with $\beta a^2/\mu$ fixed. An order-one response on a positive fraction of pairs of entries then needs
+\[
+ T\ge\frac{\beta}{2\pi}\bigl(2\log N-O(1)\bigr),
+\]
+at any coupling $g$. The bound is on the full Hilbert space; single matrix entries do not preserve the gauge-invariant states.
+
+\section{The statements at small size}\label{sec:numerics}
+The figures of this section come from exact diagonalization of three families: random two-body couplings of size $1/\sqrt n$ between all pairs of spins, with random fields (\emph{all-to-all}); the Ising chain with fields $0.9045\,X+0.809\,Z$ (\emph{chain}); and the SYK model. They test the formulas and show how far the constants are from being sharp at these sizes. They say nothing about the limit of large $n$.
+
+\emph{The identity.} Figure~\ref{fig:d01} compares the two sides of \eqref{eq:static} on $24$ random systems of two to four spins at random temperatures; the largest relative difference is $1.1\cdot10^{-11}$. Figure~\ref{fig:d08} shows both sides of the inequality in \eqref{eq:static} as the temperature varies. The distance between them is the subtracted term, whose share is in Figure~\ref{fig:d12}: small at high temperature and about a third at the lowest temperature shown.
+
+\begin{figure}[!ht]
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d01.pdf}
+\caption{Time quadrature of the left side of \eqref{eq:static} against the value computed from equilibrium data alone.}\label{fig:d01}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d08.pdf}
+\caption{The integral $\int K\,\overline C\,\mathrm dt$ and the bound $\beta^2d/2\pi$ for one all-to-all system of seven spins.}\label{fig:d08}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[!ht]
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d12.pdf}
+\caption{The share of $\beta^2d/2\pi$ taken by the subtracted term, same system as Figure~\ref{fig:d08}.}\label{fig:d12}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d09.pdf}
+\caption{The integral for two commuting probes on a chain of nine spins, as a function of their distance.}\label{fig:d09}
+\end{minipage}
+\end{figure}
+
+\emph{Locality.} For one pair of probes the integral is small when the probes are far apart (Figure~\ref{fig:d09}), although the commutator itself spreads along the chain (Figure~\ref{fig:d13}). On a graph, $d(A_i,B_j)$ vanishes unless $i$ and $j$ are joined by a term of $H$, while the integral is not zero there; Figure~\ref{fig:d14} compares the two.
+
+\begin{figure}[!ht]
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d13.pdf}
+\caption{$C(X_0,X_j,t)$ on a chain of eight spins at $\beta=1/4$.}\label{fig:d13}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d14.pdf}
+\caption{$|d(A_i,B_j)|$ and $\int K\,C_{ij}\,\mathrm dt$ for eight spins on a ring with one chord, $\beta=1$. Off the graph $|d|$ is below $4\cdot10^{-16}$.}\label{fig:d14}
+\end{minipage}
+\end{figure}
+
+\emph{Few-body bounds.} Figures~\ref{fig:d05}--\ref{fig:d06} divide the static quantities by the bounds proved for them. All ratios are below about a quarter at these sizes. For the two spin families they stay level as the number of probes grows; for SYK they still rise slowly.
+
+\begin{figure}[!ht]
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d05.pdf}
+\caption{$d$ divided by $4k^2J/n$ (Lemma~\ref{lem:double}), $\beta=1$.}\label{fig:d05}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d07.pdf}
+\caption{The defect $\Delta$ divided by $2k^2\beta J/\pi n$, $\beta=1$.}\label{fig:d07}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[!ht]
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d06.pdf}
+\caption{The integral $\int K\,\overline C\,\mathrm dt$ divided by $2\beta^2k^2J/\pi n$, $\beta=1$.}\label{fig:d06}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d10.pdf}
+\caption{One kick: $\int K\,C(B,B,t)\,\mathrm dt$ against $\beta S_B/\pi$ for single-site kicks on seven spins (Corollary~\ref{cor:kick}). The line is equality.}\label{fig:d10}
+\end{minipage}
+\end{figure}
+
+\emph{Growth.} The envelope of Theorem~\ref{thm:env} is far above the computed commutator at these sizes (Figures~\ref{fig:d02}--\ref{fig:d04}); the largest ratio in the runs is below $0.06$. Its use is in the dependence on $n$, not in the constant.
+
+\begin{figure}[!ht]
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d02.pdf}
+\caption{$\overline C(t)$ (dark) and the envelope \eqref{eq:env} (light), all-to-all, $\beta=1$.}\label{fig:d02}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d03.pdf}
+\caption{$\overline C(t)$ (dark) and the envelope (light) for the chain, $\beta=1$.}\label{fig:d03}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[!ht]
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d04.pdf}
+\caption{$\overline C(t)$ (dark) and the envelope (light) for the SYK model, $k=4$, $\beta=1$.}\label{fig:d04}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\resizebox{\linewidth}{!}{\input{figs/fig_d11}}
+\caption{SYK: $(N-1)\int K\,C_{ij}\,\mathrm dt/\beta^2J$, mean and largest over pairs and samples. Corollary~\ref{cor:syk} bounds the mean by $1.6$.}\label{fig:d11}
+\end{minipage}
+\end{figure}
+
+Finally, Figure~\ref{fig:d15} shows the harmonic function behind the proofs on its strip, with equal values on the two edges. It vanishes at the points of the edges over $t=0$, where the probes commute, and is positive at the centre; that value is the defect $\Delta$ of Theorem~\ref{thm:env}.  Figure~\ref{fig:d16} shows the first time at which $\overline C$ reaches a fixed level. With three to eight spins the latter is a picture of the definition, not a test of the logarithm.
+
+\begin{figure}[!ht]
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d15.pdf}
+\caption{$M-\operatorname{Re}F(t+\mathrm iv)$ for six spins at $\beta=1$ on the strip $|v|\le\beta/4$.}\label{fig:d15}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/fig_d16.pdf}
+\caption{The first $2\pi t/\beta$ with $\overline C(t)\ge\theta$ against $\log n$, all-to-all, $\beta=4$, three samples.}\label{fig:d16}
+\end{minipage}
+\end{figure}
+
+\section{A test on a quantum processor}\label{sec:experiment}
+The bracket in \eqref{eq:sum} looks like several correlators and a norm. It is twice the drop of one correlator. As in the proof of Theorem~\ref{thm:sum}, let $G(t)=\operatorname{Re}\E_{a,b}\Tr\bigl(RB_a(t)B_b\,RB_a(t)B_b\bigr)$. By \eqref{eq:g} the bracket equals $2\bigl(G(0)-G(t)\bigr)$, so the sum rule reads $\int K(\lambda t)\,(G(0)-G(t))\,\diff t=\beta^2d/4\pi$.
+
+The case of one kick is the simplest to run. Let $B$ be a Hermitian unitary, \leavevmode\phantomsection\label{def:n19}let $U(t)=B(t)B$, and \leavevmode\phantomsection\label{def:n20}let $W=\Tr(\rho BHB)-\Tr(\rho H)$ be the energy that the kick puts into the thermal state. Then $G(0)=1$, $0\le 1-G(t)\le2$ and $d=2W$. Hence
+\begin{equation}\label{eq:echo}
+ \int_{\R}K(\lambda t)\,\bigl(1-G(t)\bigr)\diff t=\frac{\beta^2}{2\pi}\,W,
+\end{equation}
+which is the first display of Corollary~\ref{cor:kick} in this form. Since $\int_x^\infty K=1/\sinh x$, cutting the integral at $|t|=T$ loses a nonnegative amount of at most $4/(\lambda\sinh\lambda T)$. At $T=\beta$ this is below $0.0024\,\beta$ (Figure~\ref{fig:tail}). Only times of order $\hbar\beta$ are needed, whatever the size of the system.
+
+Both sides of \eqref{eq:echo} are measurable. Take the thermofield double $\ket{\mathrm{TFD}}=\sum_{rs}R_{rs}\ket r\ket s$ on two copies of the system, and suppose $H$ and $B$ are real matrices in the computational basis, as for an Ising chain with transverse and longitudinal fields and a Pauli $X$ or $Z$ kick. Then
+\[
+ G(t)=\operatorname{Re}\bra{\mathrm{TFD}}\,U(t)\otimes U(t)^{\mathsf T}\ket{\mathrm{TFD}},\qquad U(t)^{\mathsf T}=B\,e^{-\ii tH}Be^{\ii tH}.
+\]
+This is the reading of an ancilla in a Hadamard test (Figure~\ref{fig:circuit}). Only the kicks need to be controlled, since without them the two evolutions on each copy cancel. Preparing the thermofield double is the hard step. It has been done variationally on trapped ions \cite{Zhu}, and the use of such states to read regularized out-of-time-order correlators was proposed in \cite{LPCF}. The other side, the energy $W$, is measured on one copy of the thermal state as the change of the few terms of $H$ that touch the kicked site.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm,every node/.style={font=\small},box/.style={draw,fill=white,minimum height=6mm,minimum width=6mm,inner sep=2pt}]
+\draw (0,2.4) node[left] {$\ket{+}$} -- (9.0,2.4);
+\draw (1.0,1.2) -- (9.0,1.2);
+\draw (1.0,0) -- (9.0,0);
+\node[draw,fill=white,minimum width=8mm,minimum height=18mm] at (0.7,0.6) {TFD};
+\foreach \x/\y in {2.0/1.2,5.2/1.2,4.4/0,7.6/0}{\draw (\x,2.4) -- (\x,\y); \fill (\x,2.4) circle (2pt); \node[box] at (\x,\y) {$B$};}
+\node[box] at (3.5,1.2) {$e^{-\ii tH}$};
+\node[box] at (6.6,1.2) {$e^{\ii tH}$};
+\node[box] at (2.6,0) {$e^{\ii tH}$};
+\node[box] at (6.0,0) {$e^{-\ii tH}$};
+\node[box] at (9.0,2.4) {$\langle X\rangle$};
+\end{tikzpicture}
+\caption{The circuit for $G(t)$. Time runs to the right. The middle wire is one copy of the system and the lower wire the other; the ancilla on top controls the kicks only.}\label{fig:circuit}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,x=5cm,y=1cm,every node/.style={font=\small}]
+\draw[->] (0,-4.2) -- (1.65,-4.2) node[right] {$T/\beta$};
+\draw[->] (0,-4.2) -- (0,0.3) node[above] {(amount)$/\beta$};
+\foreach \x in {0.25,0.5,0.75,1,1.25,1.5}{\draw (\x,-4.2) -- (\x,-4.3) node[below] {\x};}
+\foreach \y/\l in {0/1,-1/10^{-1},-2/10^{-2},-3/10^{-3},-4/10^{-4}}{\draw (0,\y) -- (-0.02,\y) node[left] {$\l$};}
+\draw[thick] (0.25,-0.558) -- (0.5,-1.259) -- (0.75,-1.942) -- (1,-2.624) -- (1.25,-3.306) -- (1.5,-3.988);
+\foreach \x/\y in {0.25/-0.558,0.5/-1.259,0.75/-1.942,1/-2.624,1.25/-3.306,1.5/-3.988}{\fill (\x,\y) circle (1.6pt);}
+\draw[dashed] (0,-0.798) -- (1.55,-0.798) node[above,pos=0.82] {right side, $\beta W=1$};
+\end{tikzpicture}
+\caption{The most that cutting \eqref{eq:echo} at time $T$ can lose, $4/(\lambda\sinh\lambda T)$, against the size of the right side when the kick costs $k_BT$ of energy.}\label{fig:tail}
+\end{figure}
+
+\emph{How many shots.} Sample $t_j=jh$ up to $T$, use the trapezoidal rule, and take the value of the integrand at $t=0$ from the first sample. Suppose the values $G(t_j)$ carry independent errors of standard deviation at most $\sigma$. Because $K(u)\le1.2/u^2$, the standard deviation of the estimate is at most $3.7\,\sigma/(\lambda^2h)$. With $h=\beta/10$ this is below $0.95\,\sigma\beta$, against a right side of $0.16\,\beta$ when $\beta W=1$. Ten times and $10^4$ repetitions at each give $\sigma\le0.01$ and a relative error of about six per cent. The error of the quadrature itself depends on the spectrum and is checked by halving $h$. On a three-site Ising chain with fields $1.05\,X+0.5\,Z$, unit coupling and $\beta=1$, the rule with $h=\beta/10$ and $T=\beta$ falls short of the right side of \eqref{eq:echo} by less than one per cent. Gate errors that reduce the contrast of the ancilla raise $1-G$ when $G>0$, so they push the left side up. A left side that falls short of the right side by more than the tail bound and the statistical error is therefore not explained by lost contrast; it points to the state, the evolution or the quadrature step.
+
+\section{Open problems}\label{sec:limits}
+All the bounds say how early an order-one commutator cannot occur. None says that it does occur: a Hamiltonian made of commuting terms never spreads the probes it commutes with. The second half of the conjecture of \cite{SS}, that matrix models and black holes scramble in a time of order $\log n$, is not addressed. Neither is the unconfined Banks--Fischler--Shenker--Susskind (BFSS) model, nor the restriction of single matrix entries to gauge singlets.
+
+
+The following questions are open.
+\begin{enumerate}
+\item Is the coefficient $\beta/2\pi$ attained? A family of few-body Hamiltonians with bounded $\beta J$ whose pair-averaged commutator is of order one at time $(\beta/2\pi+o(1))\log n$ would show it. The proofs give no upper bound on the time, because the right side of \eqref{eq:static} only limits how large the commutator can be.
+\item What is the best constant $c$ for which Lemma~\ref{lem:slope} holds with $c/\beta$ in place of $4/\beta$? Proposition~\ref{prop:split} gives $c\le2\log(1+\sqrt2)+c_0/2<2.43$. Taking $B=1$ in the lemma, so that $m(B)=0$, shows with part (a) of that proposition that $c\ge c_0>1.32$, and that $c_0$ is the answer for $B=1$. Is $c=c_0$? Numerical maximization over $A$, $B$, $N$ and spectra with up to five levels stops at $c_0$.
+\item Is there a sum rule for probes separated in imaginary time differently, for instance for $\Tr(\rho^{s}[A(t),B]^*\rho^{1-s}[A(t),B])$ with $s\ne 1/2$? The identity rests on the two edges of the strip carrying the same function, which holds at $s=1/2$.
+\item Does $d=O(1/n)$ survive for unbounded local degrees of freedom without confinement, as in the BFSS matrix model? Lemma~\ref{lem:bern} needs the frequencies of $H$ under the probes to be bounded.
+\item When is the sum $\sum_{r,s}|Q_{rs}|^2\omega_{rs}\tanh(\beta\omega_{rs}/4)$ in \eqref{eq:static} close to $d$? Their difference is the whole weighted integral of the commutator, so a lower bound for it would be a statement that scrambling does happen.
+\end{enumerate}
+
+\section*{Code and data availability}
+\begin{sloppypar}
+Short programs compare both sides of \eqref{eq:sum}, \eqref{eq:static} and \eqref{eq:pair} on random Hamiltonians on a few qubits, and test \eqref{eq:defect} and \eqref{eq:env}. The identities agree to within $1.1\cdot10^{-11}$ in relative size. No proof depends on these computations. The programs, including those that produce the figures, are with the source files and the compiled paper at \url{https://github.com/yspennstate/exact-sum-rule-for-thermal-scrambling}. Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work.
+They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record
+claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the
+Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\begingroup\Large
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, and OpenAI Codex agents produced the statements, proofs, computations and text of this paper under the author's direction. A Codex agent proved the bound of Lemma~\ref{lem:double} on the doubled space, the arguments of Section~\ref{sec:matrix}, and those of Section~\ref{sec:separate} apart from Theorem~\ref{thm:one}. A Claude agent proved the identities of Section~\ref{sec:sumrule}, the estimates of Theorem~\ref{thm:env} and Corollary~\ref{cor:syk}, Theorems~\ref{thm:one} and~\ref{thm:size}, and wrote the text. The question of scrambling times is due to Sekino and Susskind~\cite{SS}, the strip function and the growth rate to Maldacena, Shenker and Stanford~\cite{MSS}, and the static defect, the double average, the Harnack argument and the boundary-derivative identity for the edge function to Ma, Li and Deng~\cite{MLD}. A further Claude agent supplied the convergence argument that completes the proof of Theorem~\ref{thm:matrix}, and Theorem~\ref{thm:transitive}. A separate instance of Claude Sonnet 5.6, in a reviewer's role, reviewed the proofs. An agent running Claude Sonnet 5.5 (Anthropic) changed the title, the table of notation, the declarations and the bibliography to the format required for release, added two references to the introduction and the word relative in the numerics section, keeping every statement and proof as written. Claude Sonnet 5.6 also proved Propositions~\ref{prop:sharp} and~\ref{prop:split}, the latter with a numerical search, and further instances of it proved the second derivative case of Proposition~\ref{prop:state} and the remark on equal energies after that proposition. Separate reviewing instances of Claude Sonnet 5.6 checked Propositions~\ref{prop:sharp} and~\ref{prop:split} and their proofs by hand. The author set the research direction. The author takes full responsibility for the content.
+
+\appendix
+\section*{Appendices}
+\section{Proofs for separate times and for matrix models}\label{app:proofs}
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+For $V=B_i(t)-B_i(s)$ the inequality $|e^{\ii x}-1|^2\le2|x|$ gives $\norm{VR}_2^2=\norm{RV}_2^2\le2m_i|t-s|$. Writing $C=2\norm X_2^2-2\operatorname{Re}\Tr X^2$ as in Section~\ref{sec:sumrule} and replacing the two factors $B_i(t)$ one at a time in each trace gives $|C(B_i,B_j,t)-C(B_i,B_j,s)|\le8\sqrt{2m_i|t-s|}$. Hence $C\ge c_{ij}/2$ on an interval of length $c_{ij}^2/512m_i$ reaching from a maximizing time towards $0$; it does not contain $0$, where $C$ vanishes. Therefore
+\[
+ \int_{\R}e^{-\lambda|t|}C(B_i,B_j,t)\,\diff t\ge e^{-\lambda T}\frac{c_{ij}^3}{1024\,m_i}.
+\]
+Since $K(u)\ge2e^{-|u|}$, Theorem~\ref{thm:fewbody} gives $\E_{ij}\int e^{-\lambda|t|}C\le\beta^2k^2J/\pi n$. H\"older's inequality, $(\E c)^3\le\E[c^3/m]\,(\E\sqrt m)^2\le\E[c^3/m]\,\E m$, and Lemma~\ref{lem:first} finish the proof. Pairs with $m_i=0$ have $c_{ij}=0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:slope}]
+All traces are unnormalized, and $R=\rho^{1/2}$. For a real $x$ let $P$ be the projector on the eigenvectors of $H$ with energy above $x$. Then $H=E_{\min}+\int P\,\diff x$, and $[P,A]=PA(1-P)-(1-P)AP$, so
+\[
+ \Tr(R[H,A]BRN)=\int\diff x\,\Tr\bigl(R(PA(1-P)-(1-P)AP)BRN\bigr).
+\]
+Insert $1=P+(1-P)$ between $B$ and $R$. This gives four terms for each $x$. In $\Tr(RPA(1-P)BPRN)$ and $\Tr(R(1-P)APB(1-P)RN)$ the two outer projectors agree. By the Cauchy--Schwarz inequality for the trace and $\norm N\le1$ they are at most $\norm{RPA(1-P)}_2\norm{(1-P)BPR}_2$ and $\norm{R(1-P)AP}_2\norm{PB(1-P)R}_2$. Since $\norm{A(1-P)B(1-P)}\le1$, the third term is bounded by $\norm{RP}\,\norm{(1-P)R}_1$, and the fourth in the same way by $\norm{R(1-P)}_1\norm{PR}$, where $\norm\cdot$ is the operator norm. As $\norm{RP}\le Z^{-1/2}e^{-\beta x/2}$ and $\norm{(1-P)R}_1=\sum_{E_s\le x}\sqrt{\rho_s}$ with $\sqrt{\rho_s}=Z^{-1/2}e^{-\beta E_s/2}$, each of the two is at most $\sum_{E_s\le x}\rho_se^{-\beta(x-E_s)/2}$, whose integral over $x$ is $\sum_s\rho_s\cdot2/\beta=2/\beta$. These two terms contribute at most $4/\beta$.
+
+For the first two terms apply the Cauchy--Schwarz inequality to the integral over $x$ and to the sum of the two terms. In the eigenbasis $\norm{RPA(1-P)}_2^2=\sum_{E_r>x\ge E_u}\rho_r|A_{ru}|^2$ and $\norm{R(1-P)AP}_2^2=\sum_{E_r\le x<E_u}\rho_r|A_{ru}|^2$. The set of $x$ that occur for the pair $(r,u)$ has length $|E_r-E_u|$, so the integral of the sum of the two is $\sum_{r,u}\rho_r|A_{ru}|^2|E_r-E_u|$, which equals $m(A)$ because $A$ is Hermitian. For $B$ the squares are $\norm{(1-P)BPR}_2^2=\sum_{E_u\le x<E_r}\rho_r|B_{ur}|^2$ and $\norm{PB(1-P)R}_2^2=\sum_{E_u>x\ge E_r}\rho_r|B_{ur}|^2$, and the integral of their sum is $m(B)$ in the same way. Hence the first two terms together contribute at most $\sqrt{m(A)m(B)}$.
+\end{proof}
+
+The term $4/\beta$ is not sharp. Let $D$ be the dimension, number the eigenvalues $E_m$ of $H$ with multiplicity so that they do not decrease in $m$, let $\rho_m$ be the weight of $E_m$, and put
+\[
+ \Xi=\sum_{m=1}^{D-1}(E_{m+1}-E_m)\sum_{k=1}^{\min(m,D-m)}\sqrt{\rho_k\rho_{m+k}} .
+\]
+
+\begin{proposition}\label{prop:sharp}
+In Lemma~\ref{lem:slope} the term $4/\beta$ can be replaced by $2\,\Xi$, and $\Xi\le2\log(1+\sqrt2)/\beta$, where the constant is the best possible. In particular $4/\beta$ can be replaced by $4\log(1+\sqrt2)/\beta<3.53/\beta$.
+\end{proposition}
+
+\begin{proof}
+\emph{The mixed terms.} In the proof of Lemma~\ref{lem:slope} the first mixed term is the trace of the product of $RP$, the contraction $A(1-P)B$, the matrix $(1-P)R$ and the contraction $N$. List the singular values of each matrix in decreasing order. Horn's inequality \cite{Horn} for the singular values of a product bounds the modulus of this trace by the sum over $k$ of the product of the $k$th singular value of $RP$ and the $k$th singular value of $(1-P)R$. For $E_m\le x<E_{m+1}$ these two values are $\sqrt{\rho_{m+k}}$ and $\sqrt{\rho_k}$. The other mixed term has the same two sets of singular values. Integrating over $x$ bounds the two together by $2\,\Xi$.
+
+\emph{The bound on $\Xi$.} Replacing $E_s$ by $\beta E_s$ we may take $\beta=1$. Let \leavevmode\phantomsection\label{def:sh1}$\varphi=\sqrt{\rho_k}$ on $[k-1,k)$ for $k\le D$ and $\varphi=0$ on $[D,\infty)$, so that $\varphi$ does not increase and $\int\varphi^2=1$. Put \leavevmode\phantomsection\label{def:sh2}$\kappa(y)=\lvert\{t:\varphi(t)>y\}\rvert$ and \leavevmode\phantomsection\label{def:sh3}$\mathcal K(u)=\int_0^u\varphi(s)\,\varphi(s+u)\,\diff s$. For $\sqrt{\rho_{m+1}}\le z<\sqrt{\rho_m}$ we have $\kappa(z)=m$, and $E_{m+1}-E_m=2\log\sqrt{\rho_m/\rho_{m+1}}$. Since $\mathcal K(D)=0$,
+\[
+ \Xi=2\,\mathcal I,\qquad\mathcal I=\int_0^\infty\mathcal K(\kappa(z))\,\frac{\diff z}z .
+\]
+For $0<s<\kappa(z)$ we have $\varphi(s)=z+\int_z^\infty 1_{s<\kappa(w)}\,\diff w$ and $\varphi(s+\kappa(z))=\int_0^z1_{s+\kappa(z)<\kappa(y)}\,\diff y$. Since $\kappa(w)\le\kappa(z)$ for $w\ge z$, this gives
+\begin{align*}
+ \mathcal I={}&\iint_{y<z}\min\{\kappa(z),\kappa(y)-\kappa(z)\}\,\diff y\,\diff z\\
+ &+\iiint_{y<z<w}\min\{\kappa(w),\kappa(y)-\kappa(z)\}\,\diff y\,\diff w\,\frac{\diff z}z .
+\end{align*}
+Now bound each minimum by one of its two entries. In the first integral take $\kappa(z)$ if $y\le z/\sqrt2$ and $\kappa(y)-\kappa(z)$ otherwise. In the second take $\kappa(w)$ if $y\le y_*=zw/\sqrt{z^2+w^2}$ and $\kappa(y)-\kappa(z)$ otherwise. All the resulting integrals are finite, and we collect the coefficient of $\kappa(x)$. The first integral gives
+\[
+ \frac x{\sqrt2}+(\sqrt2-1)\,x-\Bigl(1-\frac1{\sqrt2}\Bigr)x=(2\sqrt2-2)\,x .
+\]
+The second gives three pieces. From $\kappa(w)$ at $w=x$ we get $\int_0^xy_*\,\diff z/z=x\log(1+\sqrt2)$, where $y_*$ is taken at $w=x$. From $\kappa(y)$ at $y=x$, where $x<z<\sqrt2x$ and $z<w<xz/\sqrt{z^2-x^2}$, we get
+\[
+ \int_x^{\sqrt2x}\Bigl(\frac x{\sqrt{z^2-x^2}}-1\Bigr)\diff z=x\log(1+\sqrt2)-(\sqrt2-1)\,x .
+\]
+From $-\kappa(z)$ at $z=x$, where $x/\sqrt2<y<x$ and $x<w<xy/\sqrt{x^2-y^2}$, we get
+\[
+ -\int_{x/\sqrt2}^x\Bigl(\frac y{\sqrt{x^2-y^2}}-1\Bigr)\diff y=-(\sqrt2-1)\,x .
+\]
+The contributions add up to $2x\log(1+\sqrt2)$. Hence
+\[
+ \mathcal I\le2\log(1+\sqrt2)\int_0^\infty x\,\kappa(x)\,\diff x=\log(1+\sqrt2)\int\varphi^2=\log(1+\sqrt2).
+\]
+
+\emph{The constant cannot be lowered.} Take $\beta E_k=\log k$ for $k\le D$, so that $\rho_k=1/(k\,\ell_D)$ with \leavevmode\phantomsection\label{def:sh4}$\ell_D=\sum_{k\le D}1/k$. Then
+\[
+ \beta\,\Xi=\frac1{\ell_D}\sum_{m=1}^{D-1}\log\Bigl(1+\frac1m\Bigr)\sum_{k\le\min(m,D-m)}\frac1{\sqrt{k(m+k)}} .
+\]
+As $m\to\infty$ the sum over $k\le m$ of $1/\sqrt{k(m+k)}$ tends to $\int_0^1\diff v/\sqrt{v(1+v)}=2\log(1+\sqrt2)$. The terms with $m>D/2$ have total size $O(1)$. Since $\ell_D\sim\log D$, we get $\beta\,\Xi\to2\log(1+\sqrt2)$.
+\end{proof}
+
+The two mixed terms can also be treated together, and this does better. Put \leavevmode\phantomsection\label{def:czero}$c_0=\max_{x\ge0}x/\cosh(x/2)=1.3254\ldots$.
+
+\begin{proposition}\label{prop:split}
+\textup{(a)} For all contractions $M$ and $N$ we have $|\Tr(R[H,M]RN)|\le c_0/\beta$, and the constant cannot be lowered. \textup{(b)} In Lemma~\ref{lem:slope} the term $4/\beta$ can be replaced by $\Xi+c_0/2\beta$, hence by $(2\log(1+\sqrt2)+c_0/2)/\beta<2.43/\beta$.
+\end{proposition}
+
+\begin{proof}
+\textup{(a)} In the eigenbasis of $H$ the trace is $\sum_{r,s}\sqrt{\rho_r\rho_s}\,\omega_{rs}M_{rs}N_{sr}$. Since $\sqrt{\rho_r\rho_s}=(\rho_r+\rho_s)/(2\cosh(\beta\omega_{rs}/2))$, we have $\sqrt{\rho_r\rho_s}\,|\omega_{rs}|\le c_0(\rho_r+\rho_s)/2\beta$. Apply the Cauchy--Schwarz inequality and use $\sum_{r,s}(\rho_r+\rho_s)|M_{rs}|^2=\Tr\rho\,(MM^\dagger+M^\dagger M)\le2$, and the same for $N$. For the constant, take two levels at distance $\zeta/\beta$, let $M$ exchange the two eigenvectors and let $N$ be the real antisymmetric unitary matrix with entries $1$ and $-1$. The left side is $\zeta/(\beta\cosh(\zeta/2))$, which equals $c_0/\beta$ when $(\zeta/2)\tanh(\zeta/2)=1$.
+
+\textup{(b)} We have $[H,A]B=\tfrac12[H,AB]+\tfrac12\bigl([H,A]B-A[H,B]\bigr)$, and by part (a) with $M=AB$ the first piece contributes at most $c_0/2\beta$. For the second, take $P$ as in the proof of Lemma~\ref{lem:slope}. Then $[P,A]B-A[P,B]=PAB+ABP-2APB$, and the four blocks of this matrix with respect to $P$ and $1-P$ are
+\[
+ \begin{aligned}
+ &2PA(1-P)BP,\qquad -2(1-P)APB(1-P),\\
+ &PA(1-2P)B(1-P),\qquad (1-P)A(1-2P)BP .
+ \end{aligned}
+\]
+So in $\tfrac12\Tr\bigl(R([P,A]B-A[P,B])RN\bigr)$ the two blocks with equal outer projectors give exactly the first two terms in the proof of Lemma~\ref{lem:slope}, which together contribute at most $\sqrt{m(A)m(B)}$. Each of the other two is one half of the trace of a product in which the contraction $A(1-2P)B$ stands between the two cut-off factors, followed by the contraction $N$. As in the proof of Proposition~\ref{prop:sharp}, the integral of each is at most $\Xi/2$.
+\end{proof}
+
+The proof of Theorem~\ref{thm:sep2} uses Lemma~\ref{lem:slope} only through this term, so the last summand $4$ in that theorem can be replaced by $2.43$. The function $\Tr(R\,e^{\ii zH}Me^{-\ii zH}RN)$ is analytic and bounded by $1$ in the strip $|\operatorname{Im}z|<\beta/2$, so the Schwarz--Pick lemma already bounds the quantity in (a) by $\pi/(2\beta)$; part (a) is a small sharpening of this.
+
+\emph{Higher derivatives.} The argument of part \textup{(a)} applies to any number of commutators. Put \leavevmode\phantomsection\label{def:cn}$c_n=\max_{x\ge0}x^n/\cosh(x/2)$, so that $c_1=c_0$. The maximum is at the root of $x\tanh(x/2)=2n$, and $c_2=4.2577\ldots$. \leavevmode\phantomsection\label{def:adH}Write $\operatorname{ad}_HM=[H,M]$ and \leavevmode\phantomsection\label{def:nrho}$\norm M_\rho^2=\frac12\Tr\rho\,(MM^\dagger+M^\dagger M)$, which is at most $\norm M^2$. For all $M$, $N$ and $n\ge1$,
+\[
+ \bigl|\Tr\bigl(R\,(\operatorname{ad}_H^nM)\,R\,N\bigr)\bigr|\le\frac{c_n}{\beta^n}\,\norm M_\rho\norm N_\rho ,
+\]
+because $\sqrt{\rho_r\rho_s}\,|\omega_{rs}|^n\le c_n(\rho_r+\rho_s)/2\beta^n$, and two levels show that $c_n$ cannot be lowered. So the $n$th time derivative of the regulated correlator $\Tr(R\,M(t)\,R\,N)$ is at most $c_n/\beta^n$ times the two norms at every time. For $n=2$ and $M=N$ Hermitian this is a bound of Chowdhury on a spectral moment of the current \cite[Eq.~(16)]{Chowdhury}. He obtains the constant $16/\pi$ from analyticity in the strip; the energy representation of the two correlators \cite[Eq.~(8a)]{PFK} gives the best one, $c_2$.
+
+The constant $c_n$ belongs to the worst state. For $n\le2$ a single number of the state and the operator gives more. For an operator $A\ne0$ put
+\leavevmode\phantomsection\label{def:calG}$\mathcal G(t)=\Tr(R\,A(t)\,R\,A^\dagger)$, \leavevmode\phantomsection\label{def:vth}$\vartheta=\mathcal G(0)/\norm A_\rho^2$ and \leavevmode\phantomsection\label{def:psi}$\psi=\operatorname{arccosh}(1/\vartheta)$. In the eigenbasis of $H$
+\[
+ \mathcal G(t)=\sum_{r,s}\sqrt{\rho_r\rho_s}\,|A_{rs}|^2e^{\ii\omega_{rs}t},
+\]
+and $\sqrt{\rho_r\rho_s}\le(\rho_r+\rho_s)/2$, so that $0<\vartheta\le1$.
+
+\begin{proposition}\label{prop:state}
+\textup{(a)} For real $0<n\le2$,
+\[
+ \sum_{r,s}\sqrt{\rho_r\rho_s}\,|A_{rs}|^2\,|\omega_{rs}|^n\le\Bigl(\frac{2\psi}\beta\Bigr)^{\!n}\mathcal G(0).
+\]
+In particular $|\mathcal G'(t)|\le(2\psi/\beta)\,\mathcal G(0)$ and $|\mathcal G''(t)|\le(2\psi/\beta)^2\,\mathcal G(0)$ at every $t$.
+\textup{(b)} For $|t|\psi\le\pi\beta/2$,
+\[
+ \operatorname{Re}\mathcal G(t)\ge\mathcal G(0)\cos(2\psi t/\beta).
+\]
+Both are equalities when $H$ has two levels and $A$ maps one eigenvector to the other. Part \textup{(a)} is false for every $n>2$.
+\end{proposition}
+
+\begin{proof}
+\textup{(a)} Put $\mu_{rs}=(\rho_r+\rho_s)|A_{rs}|^2/2$, $x_{rs}=\beta|\omega_{rs}|/2$ and $u_{rs}=1/\cosh x_{rs}$. Then $\sqrt{\rho_r\rho_s}\,|A_{rs}|^2=\mu_{rs}u_{rs}$ and $\sum\mu_{rs}=\norm A_\rho^2$, so the average of $u$ with the weights $\mu_{rs}/\norm A_\rho^2$ is $\vartheta$, and the left side is $(2/\beta)^n\norm A_\rho^2$ times the average of $f(u)=u\operatorname{arccosh}^n(1/u)$. With $u=1/\cosh x$, which decreases in $x$, one finds
+\[
+ f'(u)=x^n-n\,x^{n-1}\coth x,\qquad \frac{\diff}{\diff x}f'(u)=n\,x^{n-2}\coth x\,\bigl(x\coth x-(n-1)\bigr).
+\]
+Since $x\coth x\ge1$, the last expression is not negative for $n\le2$, so $f$ is concave on $(0,1]$. By Jensen's inequality the average of $f(u)$ is at most $f(\vartheta)=\vartheta\psi^n$.
+
+\textup{(b)} For $0<y_0\le\pi$ and every real $y$,
+\[
+ \cos y\ge\cos y_0-\frac{\sin y_0}{2y_0}\,\bigl(y^2-y_0^2\bigr).
+\]
+Indeed, the derivative of the right side in $y_0$ is $(y_0^2-y^2)/2$ times the derivative of $\sin y_0/y_0$, which is not positive. So the right side is largest at $y_0=\min\{|y|,\pi\}$, read as a limit when $y=0$, where it equals $\cos y$ or $-1$. Take $y=\omega_{rs}t$ and $y_0=2\psi|t|/\beta$, and average with the weights $\sqrt{\rho_r\rho_s}\,|A_{rs}|^2/\mathcal G(0)$. By part \textup{(a)} with $n=2$ the average of $y^2$ is at most $y_0^2$. The case $\psi t=0$ is immediate.
+
+With two levels and $A$ as stated, $\vartheta=1/\cosh(\beta\omega/2)$ for the difference $\omega$ of the levels, so $2\psi/\beta=|\omega|$, and both inequalities are equalities. For $n>2$ the display shows that $f$ is strictly convex near $u=1$, where Jensen's inequality reverses: an operator whose matrix entries carry two small frequencies violates the bound.
+\end{proof}
+
+The pairs with $\omega_{rs}=0$ do not enter the left side of \textup{(a)}. The proof applies to the other pairs alone, so $\mathcal G(0)$ and $\norm A_\rho^2$ may be replaced there by their parts from those pairs, and this is never weaker because $f$ is concave with $f(1)=0$.
+
+Since $\vartheta\operatorname{arccosh}^n(1/\vartheta)\le2^{-n}c_n$, part \textup{(a)} with $n=1,2$ recovers the bounds with $c_1$ and $c_2$ above when $M=N^\dagger=A$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep2}]
+Put $U=B_i(t)$, $B=B_j$ and $C(t)=C(B_i,B_j,t)=2\Tr(RUBRBU)-2\operatorname{Re}\Tr(RUBRUB)$, as in Section~\ref{sec:sumrule}. The first trace is real, and $U'=\ii[H,U]$. By the cyclicity of the trace the two terms of the derivative of the second trace are equal, so
+\[
+ C'(t)=4\operatorname{Re}\Tr(RU'BRBU)-4\operatorname{Re}\Tr(RU'BRUB).
+\]
+Lemma~\ref{lem:slope} with $A=U$ and $N=BU$, respectively $N=UB$, bounds each term by $4\bigl(\sqrt{m(U)m(B)}+4/\beta\bigr)$. The matrix entries of $U$ and of $B_i$ have the same moduli in the eigenbasis of $H$, so $m(U)=m_i$ and $|C'(t)|\le8(\sqrt{m_im_j}+4/\beta)$ at every time.
+
+Let $t_*$ with $|t_*|\le T$ be a maximizing time, $C(t_*)=c_{ij}$. Since $C(0)=0$ and $C$ is Lipschitz with constant $8(\sqrt{m_im_j}+4/\beta)$, $|t_*|\ge c_{ij}/[8(\sqrt{m_im_j}+4/\beta)]$. Moreover $C\ge0$, and $C(t)\ge c_{ij}-8(\sqrt{m_im_j}+4/\beta)|t-t_*|$ on the interval of length $c_{ij}/[8(\sqrt{m_im_j}+4/\beta)]$ that ends at $t_*$ and lies between $0$ and $t_*$. Therefore, with $\lambda=2\pi/\beta$,
+\[
+ \int_{\R}e^{-\lambda|t|}C(t)\,\diff t\ge e^{-\lambda T}\frac{c_{ij}^2}{16(\sqrt{m_im_j}+4/\beta)} .
+\]
+As in the proof of Theorem~\ref{thm:sep}, $\E_{ij}\int e^{-\lambda|t|}C\le\beta^2k^2J/\pi n$. The Cauchy--Schwarz inequality gives $(\E_{ij}c_{ij})^2\le\E_{ij}\bigl[c_{ij}^2/(8(\sqrt{m_im_j}+4/\beta))\bigr]\cdot\E_{ij}\bigl[8(\sqrt{m_im_j}+4/\beta)\bigr]$. By the previous display the first factor is at most $2e^{\lambda T}\E_{ij}\int e^{-\lambda|t|}C\,\diff t$. Also $\E_{ij}\sqrt{m_im_j}=(\E_i\sqrt{m_i})^2\le\E_im_i\le L_1$ by Lemma~\ref{lem:first}, so the second factor is at most $8(L_1+4/\beta)=(8/\beta)(2k^2\beta J+2/e+4)$. Hence
+\[
+ (\E_{ij}c_{ij})^2\le2e^{\lambda T}\frac{\beta^2k^2J}{\pi n}\cdot\frac8\beta\Bigl(2k^2\beta J+\frac2e+4\Bigr)=\frac{16}\pi\,k^2\beta J\Bigl(2k^2\beta J+\frac2e+4\Bigr)\frac{e^{2\pi T/\beta}}n .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Write $B_i=\sum_k\lambda_k|k\rangle\langle k|$ on its site and \leavevmode\phantomsection\label{def:n21}let $U_i=\sum_ks_k|k\rangle\langle k|$ with independent random signs, $s_k=1$ with probability $(1+\lambda_k)/2$. Then $U_i$ is a Hermitian unitary with mean $B_i$. The draws on different sites are independent and $C(A,B,t)$ is convex in $A$ and in $B$, so $C(B_i,B_j,t)\le\mathbb E\,C(U_i,U_j,t)$ for $i\ne j$. The bound below holds for every choice of the signs, so it suffices to prove it for the family $U_i$. For a matrix $M$ \leavevmode\phantomsection\label{def:n22}put $m(M)=\sum_{r,s}\rho_s|M_{rs}|^2|E_r-E_s|$. Splitting off the transitions that lower the energy, as in Lemma~\ref{lem:first}, gives $m(M)\le\Tr(\rho(M^\dagger HM-H))+2/e\beta$ for unitary $M$. Take $M=U_iU_j(-t)$ and p\leavevmode\phantomsection\label{def:n23}ut $\sigma=U_j(-t)\rho U_j(-t)$. Then
+\[
+ \Tr(\rho(M^\dagger HM-H))=\Tr(\sigma(U_iHU_i-H))+\Tr(\rho(U_jHU_j-H)).
+\]
+The second term is at most $m_j=m(U_j)$. In the first, the state $\sigma$ does not depend on $i$, and $\frac1n\sum_i(U_iHU_i-H)$ is an average over random signs of $\frac1{2n}[D,[H,D]]$ with $D=\sum_i\pm U_i$, so its norm is at most $2k^2J$ by Lemma~\ref{lem:bern}. Hence $\E_im(M)\le m_j+L_1$ for every $t$.
+
+Next, with $V=U_i(t+h)-U_i(t)$,
+\begin{equation}\label{eq:product}
+ \norm{VU_jR}_2\le\sqrt{2h}\,\bigl(\sqrt{m_j}+\sqrt{m(M)}\bigr),\qquad h>0 .
+\end{equation}
+Indeed, conjugating by $e^{-\ii Ht}$ turns the left side into $\norm{(U_i(h)-U_i)B'R}_2$ with $B'=U_j(-t)$. Since $e^{-\ii Hh}B'R=B'(-h)Re^{-\ii Hh}$, we have $U_i(h)B'R-U_iB'R=e^{\ii Hh}U_i(B'(-h)-B')Re^{-\ii Hh}+(M(h)-M)R$. Both pieces are bounded by $|e^{\ii x}-1|^2\le2|x|$.
+
+Put $X=[U_i(t+h),U_j]-[U_i(t),U_j]=VU_j-U_jV$ and $y=\rho^{1/4}$. For every matrix $N$, $\norm{yNy}_2^2\le\norm{RN}_2\norm{NR}_2$ by the Cauchy--Schwarz inequality, and $\norm{yXy}_2\le2\norm{yVU_jy}_2$. With $N=VU_j$, $\norm{RN}_2\le\norm{VR}_2\le\sqrt{2m_ih}$ where $m_i=m(U_i)$, and $\norm{NR}_2$ is bounded by \eqref{eq:product}. So \leavevmode\phantomsection\label{def:n24}$\norm{yXy}_2^2\le8h\sqrt{m_i}\,(\sqrt{m_j}+\sqrt{m(M)})$.
+
+Let $f_j(t)^2=\frac1n\sum_{i\ne j}C(U_i,U_j,t)$. By the triangle inequality, $|f_j(t+h)-f_j(t)|^2\le c_j^2h$, where by Cauchy--Schwarz and the two averages above $c_j^2=8\sqrt{L_1(4m_j+2L_1)}$. Then $\E_jc_j^2\le8\sqrt6\,L_1\le20L_1$. Let $F$ be the largest value of $f_j$ on $[-T,T]$. Since $f_j(0)=0$, we have $f_j\ge F/2$ on an interval of length $F^2/4c_j^2$ reaching from a maximizing time towards $0$. Hence $I_j=\int_{\R}e^{-\lambda|t|}f_j^2\,\diff t$ is at least $e^{-\lambda T}F^4/16c_j^2$, that is, $F^2\le4c_j(e^{\lambda T}I_j)^{1/2}$. As in the proof of Theorem~\ref{thm:sep}, $\E_jI_j\le\beta^2k^2J/\pi n$. One more use of the Cauchy--Schwarz inequality gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ord}]
+\emph{All probes.} The operators on a site are spanned by a fixed finite basis of Hermitian unitaries, and every contraction has coefficients of bounded $\ell^1$ norm in it. Theorem~\ref{thm:sep} holds for every choice of one basis element per site. Averaging over independent uniform choices, each pair of basis elements on two different sites occurs with probability at least $q^{-4}$, which bounds $D_r$.
+
+\emph{The ordinary square.} It suffices to treat fixed probes. Let $X,Y$ be $B_i(t)$ and $B_j$ in either order, with first moments $m_X,m_Y$ as in Lemma~\ref{lem:first}. Cut the spectrum into intervals of length $\Lambda$ and \leavevmode\phantomsection\label{def:n25}let $Y_0$ keep the blocks of $Y$ joining equal or neighbouring intervals; then $\norm{(Y-Y_0)R}_2^2\le m_Y/\Lambda$ and $\norm{R^{-1}Y_0R}\le3e^{\beta\Lambda}$. \leavevmode\phantomsection\label{def:n26}Let $X_0$ keep the entries of $X$ with $|E_r-E_s|\le\Theta$, so that $\norm{(X-X_0)R}_2^2\le m_X/\Theta$. The product $X_0Y_0$ changes the energy by at most $\Theta+2\Lambda$. If $P_>$ keeps the entries of larger energy change, then
+\[
+ \norm{P_>(XY)R}_2\le\norm{X(Y-Y_0)R}_2+\norm{(X-X_0)R}_2\,\norm{R^{-1}Y_0R}\le\sqrt{m_Y/\Lambda}+3e^{\beta\Lambda}\sqrt{m_X/\Theta}.
+\]
+On the other entries of $[X,Y]$ the weight of the ordinary norm is at most $e^{\beta(\Theta+2\Lambda)/2}$ times that of the regularized one. Adding the two parts, for both orders of the product, and averaging with Lemma~\ref{lem:first},
+\[
+ \E_{ij}\sup_{|t|\le T}C_u(B_i,B_j,t)\le e^{\beta(\Theta+2\Lambda)/2}\,\E_{ij}c_{ij}+\frac{8L_1}{\Lambda}+\frac{72\,e^{2\beta\Lambda}L_1}{\Theta}.
+\]
+Choose $\beta\Lambda$ large, then $\beta\Theta$ large, then use Theorem~\ref{thm:sep}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matrix}]
+Use the $2n$ commuting multiplication operators $\cos\theta_i$, $\sin\theta_i$. For multiplication operators $[B,[H,C]]=\mu^{-1}\nabla B\cdot\nabla C$, so the signed energy moment of one probe is $\Tr(\rho|\nabla B|^2)/2\mu$, and its average over the two probes of a site is at most $a^2/4\mu$. The static derivative is the integral against the probability density $|R(q,q')|^2$ of
+\[
+ \frac1{4\mu n^2}\Bigl|D\theta(q)^{\mathsf T}\bigl(\sin(\theta_i(q')-\theta_i(q))\bigr)_{i\le n}\Bigr|^2\le\frac{a^2}{4\mu n}.
+\]
+These are the substitutes for Lemmas~\ref{lem:double} and~\ref{lem:first}. It remains to see that \eqref{eq:sum} holds for this unbounded generator. Add a constant to $H$, which changes neither $\rho$ nor any commutator, so that $V\ge0$ and $H\ge1$, and let $He_r=E_re_r$ be an eigenbasis. Let $B$ be one of the probes. Then
+\[
+ HBe_r=E_rBe_r-\frac1\mu\nabla B\cdot\nabla e_r-\frac1{2\mu}(\Delta B)e_r,\qquad\norm{\nabla e_r}_2^2\le2\mu E_r,
+\]
+and the first two derivatives of $B$ are bounded, so $\norm{HBe_r}_2\le cE_r$, that is, $\sum_sE_s^2|B_{sr}|^2\le c^2E_r^2$. Expanding $F$ in the eigenbasis gives a sum over four indices $r,s,u,v$ of terms $B_{rs}B'_{su}B_{uv}B'_{vr}$ times exponentials, where $B$ and $B'$ are two probes. On the closed strip the modulus of a term is at most the sum of its moduli on the two edges. On the upper edge it is $(\rho_r\rho_u)^{1/2}|B_{rs}B'_{su}B_{uv}B'_{vr}|$, and the lower edge gives the same after renaming the indices. By the Cauchy--Schwarz inequality $\sum_s(1+E_s)|B_{rs}B'_{su}|\le c'E_r$ and $\sum_v(1+E_v)|B_{uv}B'_{vr}|\le c'E_u$, while both sums without the factors $1+E$ are at most $1$. Hence
+\[
+ \sum_{r,s,u,v}(\rho_r\rho_u)^{1/2}\,|B_{rs}B'_{su}B_{uv}B'_{vr}|\,(1+E_r+E_s+E_u+E_v)\le C\Bigl(\sum_r\rho_r^{1/2}E_r\Bigr)^2<\infty,
+\]
+since $\Tr e^{-sH}<\infty$ for every $s>0$. So the trigonometric series of $F$ and of its derivative converge absolutely on the closed strip, Lemma~\ref{lem:sym} and the proofs of Theorems~\ref{thm:sum} and~\ref{thm:pair} hold word for word, and the identities are exact for these probes. The arguments of Section~\ref{sec:separate} then apply, the bins being spectral projections of $H$.
+\end{proof}
+
+\begin{thebibliography}{99}\setlength{\itemsep}{3pt}
+\bibitem{AD} A.~Avdoshkin and A.~Dymarsky, Euclidean operator growth and quantum chaos, Phys. Rev. Research \textbf{2} (2020), 043234, \arx{1911.09672}.
+\bibitem{Boas} R.~P. Boas, \emph{Entire functions}, Academic Press, 1954.
+\bibitem{ChenLucas} C.-F.~Chen and A.~Lucas, Operator growth bounds from graph theory, Commun. Math. Phys. \textbf{385} (2021), 1273--1323, \arx{1905.03682}.
+\bibitem{CMS} C.~Choi, M.~Mezei and G.~S\'arosi, Exact four point function for large $q$ SYK from Regge theory, \arx{1912.00004}, 2019.
+\bibitem{Chowdhury} D.~Chowdhury, Planckian bounds via spectral moments of optical conductivity, \arx{2512.09979}, 2025.
+\bibitem{GuK} Y.~Gu and A.~Kitaev, On the relation between the magnitude and exponent of OTOCs, J. High Energy Phys. 2019, no.~2, 75, \arx{1812.00120}.
+\bibitem{Horn} A.~Horn, On the singular values of a product of completely continuous operators, Proc. Nat. Acad. Sci. U.S.A. \textbf{36} (1950), 374--375.
+\bibitem{Krivine} J.-L.~Krivine, Constantes de Grothendieck et fonctions de type positif sur les sph\`eres, \emph{Adv. Math.} \textbf{31} (1979), 16--30, \href{https://doi.org/10.1016/0001-8708(79)90017-3}{doi:10.1016/0001-8708(79)90017-3}.
+\bibitem{BGL} T.~Bentsen, Y.~Gu and A.~Lucas, Fast scrambling on sparse graphs, Proc. Natl. Acad. Sci. USA \textbf{116} (2019), 6689--6694, \arx{1805.08215}.
+\bibitem{LSHOH} A.~Lashkari, D.~Stanford, M.~Hastings, T.~Osborne and P.~Hayden, Towards the fast scrambling conjecture, J. High Energy Phys. 2013, no.~4, 22, \arx{1111.6580}.
+\bibitem{LR}E.~H. Lieb and D.~W. Robinson, The finite group velocity of quantum spin systems, Comm. Math. Phys. \textbf{28} (1972), 251--257.
+\bibitem{LucasStar} A.~Lucas, Quantum many-body dynamics on the star graph, \arx{1903.01468}, 2019.
+
+\bibitem{YinLucas} C.~Yin and A.~Lucas, Bound on quantum scrambling with all-to-all interactions, Phys. Rev. A \textbf{102} (2020), 022402, \arx{2005.07558}.
+
+\bibitem{MLD} Y.~Ma, W.~Li and D.-L. Deng, Static bounds on thermal fast scrambling, \arx{2611.20958}, 2026.
+\bibitem{MSS} J.~Maldacena, S.~H. Shenker and D.~Stanford, A bound on chaos, J. High Energy Phys. 2016, no.~8, 106, \arx{1503.01409}.
+\bibitem{MStan} J.~Maldacena and D.~Stanford, Remarks on the Sachdev--Ye--Kitaev model, Phys. Rev. D \textbf{94} (2016), 106002, \arx{1604.07818}.
+\bibitem{PFK} S.~Pappalardi, L.~Foini and J.~Kurchan, Quantum bounds and fluctuation-dissipation relations, SciPost Phys. \textbf{12} (2022), 130, \arx{2110.03497}.
+\bibitem{Pisier} G.~Pisier, Grothendieck's theorem, past and present, \emph{Bull. Amer. Math. Soc.} \textbf{49} (2012), 237--323, \href{https://doi.org/10.1090/S0273-0979-2011-01348-9}{doi:10.1090/S0273-0979-2011-01348-9}.
+\bibitem{SS} Y.~Sekino and L.~Susskind, Fast scramblers, J. High Energy Phys. 2008, no.~10, 065, \arx{0808.2096}.
+\bibitem{Tropp} J.~A. Tropp, An introduction to matrix concentration inequalities, Found. Trends Mach. Learn. \textbf{8} (2015), 1--230, \arx{1501.01571}.
+\bibitem{TSU} N.~Tsuji, T.~Shitara and M.~Ueda, Out-of-time-order fluctuation-dissipation theorem, Phys. Rev. E \textbf{97} (2018), 012101, \arx{1612.08781}.
+\bibitem{VSG} A.~Vikram, L.~Shou and V.~Galitski, Proof of a universal speed limit on fast scrambling in quantum systems, Phys. Rev. Lett. \textbf{136} (2026), 150401, \arx{2404.15403}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{Zhu} D.~Zhu, S.~Johri, N.~M.~Linke, K.~A.~Landsman, N.~H.~Nguyen, C.~H.~Alderete, A.~Y.~Matsuura, T.~H.~Hsieh and C.~Monroe, Generation of thermofield double states and critical ground states with a quantum computer, Proc. Natl. Acad. Sci. USA \textbf{117} (2020), 25402, \arx{1906.02699}.
+\bibitem{LPCF} \'E.~Lantagne-Hurtubise, S.~Plugge, O.~Can and M.~Franz, Diagnosing quantum chaos in many-body systems using entanglement as a resource, Phys. Rev. Research \textbf{2} (2020), 013254, \arx{1907.01628}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+\begingroup\renewcommand{\arraystretch}{1.25}\linespread{1.18}\selectfont
+\begin{longtable}{p{0.27\textwidth}p{0.47\textwidth}ll}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$C(A,B,t)$ & regularized squared commutator & \S\ref{sec:intro} & p.~\pageref{def:C}\\
+$E_r$, $\omega_{rs}$ & energy levels and their differences & \S\ref{sec:intro} & p.~\pageref{def:omega}\\
+$H$ & Hamiltonian & \S\ref{sec:setting} & p.~\pageref{def:setting}\\
+$\beta$, $\lambda=2\pi/\beta$ & inverse temperature, rate & \S\ref{sec:setting} & p.~\pageref{def:setting}\\
+$\rho$, $R$, $y$ & Gibbs state and its square and fourth roots & \S\ref{sec:setting} & p.~\pageref{def:setting}\\
+$K(u)$ & the function $\cosh u/\sinh^2u$ & \S\ref{sec:setting} & p.~\pageref{def:setting}\\
+$B_a$, $p_a$, $\E_a$, $\E_{a,b}$ & probes, their weights and averages & \S\ref{sec:setting} & p.~\pageref{def:probes}\\
+$\Cb(t)$, $Q$, $Q(t)$ & averaged commutator, averaged conjugated root & \S\ref{sec:setting} & p.~\pageref{def:probes}\\
+$d(A,B)$, $d$ & static derivative and its average & \S\ref{sec:setting} & p.~\pageref{def:probes}\\
+$Z$ & the trace $\Tr(R[H,A]BRAB)$ & \S\ref{sec:setting} & p.~\pageref{def:Z}\\
+$c_0$ & the maximum of $x/\cosh(x/2)$ & \S\ref{app:proofs} & p.~\pageref{def:czero}\\
+$c_n$ & the maximum of $x^n/\cosh(x/2)$ & \S\ref{app:proofs} & p.~\pageref{def:cn}\\
+$\operatorname{ad}_HM$ & the commutator $[H,M]$ & \S\ref{app:proofs} & p.~\pageref{def:adH}\\
+$\mathcal G(t)$ & the thermal correlator $\Tr(R\,A(t)\,R\,A^\dagger)$ & \S\ref{app:proofs} & p.~\pageref{def:calG}\\
+$\vartheta$ & the ratio $\mathcal G(0)/\norm A_\rho^2$ & \S\ref{app:proofs} & p.~\pageref{def:vth}\\
+$\psi$ & angle of the bound, $\operatorname{arccosh}(1/\vartheta)$ & \S\ref{app:proofs} & p.~\pageref{def:psi}\\
+$\norm M_\rho$ & symmetrized thermal norm of $M$ & \S\ref{app:proofs} & p.~\pageref{def:nrho}\\
+$F(z)$ & strip function & \S\ref{sec:sumrule} & p.~\pageref{def:F}\\
+$F_{ab}$ & its trace for one pair & \S\ref{sec:sumrule} & p.~\pageref{def:Fab}\\
+$T(t)$, $X$ & upper edge value of $F$, an auxiliary operator & \S\ref{sec:sumrule} & p.~\pageref{def:T}\\
+$M$, $G$, $g(t)$ & $\norm Q_2^2$, $\operatorname{Re}T$, their difference & \S\ref{sec:sumrule} & p.~\pageref{def:M}\\
+$Q_A$, $\delta_A$ & conjugated root for one probe and its fluctuation & \S\ref{sec:sumrule} & p.~\pageref{def:QA}\\
+$S_B$ & relative entropy created by a probe & \S\ref{sec:sumrule} & p.~\pageref{def:SB}\\
+$k$, $J$, $n$, $h_Z$ & body number, width per site, sites, local terms & \S\ref{sec:double} & p.~\pageref{def:kbody}\\
+$D$, $D_i$, $M$, $m_Z$ & operators of the doubled-space lemma & \S\ref{sec:double} & p.~\pageref{def:D}\\
+$B_i$, $D=\sum_iB_i\otimes B_i^{\mathsf T}$ & one probe per site, its doubled sum & \S\ref{sec:double} & p.~\pageref{def:Bi}\\
+$\Delta$, $L$ & static defect, thermal local energy & \S\ref{sec:growth} & p.~\pageref{def:Delta}\\
+$t_0$, $t_1$, $a$, $\mu$ & window, size and rate of exponential growth & \S\ref{sec:growth} & p.~\pageref{def:t0}\\
+$s$, $\theta$ & $\lambda t$ and the choice of alternation & \S\ref{sec:growth} & p.~\pageref{def:s}\\
+$T$, $c_{ij}$, $\E_{ij}$ & time horizon, suprema, average over pairs & \S\ref{sec:separate} & p.~\pageref{def:cij}\\
+$m_i$, $L_1$ & first energy moments & \S\ref{sec:separate} & p.~\pageref{def:mi}\\
+$h$, $g$, $\mathsf N(O)$ & coupling matrix, its norm, mean operator size & \S\ref{sec:size} & p.~\pageref{def:g}\\
+$Z_a$ & Pauli $Z$ on spin $a$ & \S\ref{sec:size} & p.~\pageref{def:star}\\
+$B_1,\dots,B_n$ & commuting Hermitian probes & \S\ref{sec:intro} & p.~\pageref{def:n0}\\
+$\cosh\lambda t$ & hyperbolic cosine in the growth envelope & \S\ref{sec:growth} & p.~\pageref{def:n1}\\
+$P$ & product of all the Pauli $Z$ operators & \S\ref{sec:growth} & p.~\pageref{def:n2}\\
+$\mathcal A_i$ & unit ball of the operators on site $i$ & \S\ref{sec:separate} & p.~\pageref{def:n3}\\
+$\mathcal L$ & commutator with $H$ and its raising, lowering and diagonal parts & \S\ref{sec:size} & p.~\pageref{def:n4}\\
+$T^\alpha_a$ & action on the three non-identity Paulis of a site & \S\ref{sec:size} & p.~\pageref{def:n5}\\
+$b^\dagger_{a\gamma}$ & creation of a Pauli at a site & \S\ref{sec:size} & p.~\pageref{def:n6}\\
+$\Phi$ & vector inserted in the rate inequality & \S\ref{sec:size} & p.~\pageref{def:n7}\\
+$\sigma_j$ & the Pauli matrices at site $j$ & \S\ref{sec:size} & p.~\pageref{def:n8}\\
+$\tau_\mu$ & traceless Hermitian basis of one site & \S\ref{sec:size} & p.~\pageref{def:n9}\\
+$T^\mu_a$ & commutator with a basis matrix at one site & \S\ref{sec:size} & p.~\pageref{def:n10}\\
+$\Gamma$ & symmetric matrix of coupling norms & \S\ref{sec:size} & p.~\pageref{def:n11}\\
+$\rho_m$ & product state with Bloch vectors $m_a$ & \S\ref{sec:size} & p.~\pageref{def:n12}\\
+$e_1,\dots,e_r$ & orthonormal eigenvectors of $h$ & \S\ref{sec:size} & p.~\pageref{def:n13}\\
+$s_1,\dots,s_r$ & signs of the eigenvalues & \S\ref{sec:size} & p.~\pageref{def:n14}\\
+$w_{a\alpha}$ & rows of the matrix of eigenvectors & \S\ref{sec:size} & p.~\pageref{def:n15}\\
+$\gamma_1,\dots,\gamma_N$ & Majorana operators & \S\ref{sec:examples} & p.~\pageref{def:n16}\\
+$\tilde\gamma_i$ & second set of Majorana operators outside $H$ & \S\ref{sec:examples} & p.~\pageref{def:n17}\\
+$\theta_1,\dots,\theta_n$ & smooth phases & \S\ref{sec:matrix} & p.~\pageref{def:n18}\\
+$U(t)$ & kick, evolution and kick & \S\ref{sec:experiment} & p.~\pageref{def:n19}\\
+$W$ & energy that the kick puts into the state & \S\ref{sec:experiment} & p.~\pageref{def:n20}\\
+$U_i$ & random sign operator, diagonal in the energy basis & \S\ref{app:proofs} & p.~\pageref{def:n21}\\
+$m(M)$ & weighted change of energy produced by $M$ & \S\ref{app:proofs} & p.~\pageref{def:n22}\\
+$\sigma$ & state rotated by one of the sign operators & \S\ref{app:proofs} & p.~\pageref{def:n23}\\
+$f_j$ & average commutator of one probe & \S\ref{app:proofs} & p.~\pageref{def:n24}\\
+$Y_0$ & blocks of $Y$ joining equal or neighbouring intervals & \S\ref{app:proofs} & p.~\pageref{def:n25}\\
+$X_0$ & entries of $X$ with small energy difference & \S\ref{app:proofs} & p.~\pageref{def:n26}\\
+\end{longtable}
+\endgroup
+\end{document}
